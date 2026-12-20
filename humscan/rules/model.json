@@ -1,0 +1,97 @@
+{
+ "_about": "Logistic model behind the humanity score, fitted by benchmark/calibrate.js on the news corpora (human articles vs AI rewrites and generations), class-balanced. Only four interpretable features are used: lexical_density (rule points per 1000 words), sentence_len_cv (ignored under 5 sentences), transition_rate and triplets_per_1000. The other signals are reported but carry no weight: lexical diversity and named references separated AI from human news well but flagged 19 to 32% of human web pages. Positive coefficient = pushes toward AI-like. See benchmark/README.md.",
+ "fr": {
+  "features": [
+   "lexical_density",
+   "sentence_len_cv",
+   "mattr",
+   "transition_rate",
+   "triplets_per_1000",
+   "numbers_per_1000",
+   "named_per_1000",
+   "first_person_per_1000",
+   "mean_sentence_len"
+  ],
+  "mean": [
+   4.516411,
+   0.395846,
+   0,
+   0.03892,
+   2.801688,
+   0,
+   0,
+   0,
+   0
+  ],
+  "std": [
+   8.294303,
+   0.144671,
+   1,
+   0.067976,
+   4.286818,
+   1,
+   1,
+   1,
+   1
+  ],
+  "coef": [
+   1.081304,
+   -1.080529,
+   0,
+   0.529273,
+   -0.149173,
+   0,
+   0,
+   0,
+   0
+  ],
+  "intercept": 0.355593
+ },
+ "en": {
+  "features": [
+   "lexical_density",
+   "sentence_len_cv",
+   "mattr",
+   "transition_rate",
+   "triplets_per_1000",
+   "numbers_per_1000",
+   "named_per_1000",
+   "first_person_per_1000",
+   "mean_sentence_len"
+  ],
+  "mean": [
+   1.826935,
+   0.364734,
+   0,
+   0.031065,
+   3.57865,
+   0,
+   0,
+   0,
+   0
+  ],
+  "std": [
+   5.608088,
+   0.132374,
+   1,
+   0.05717,
+   4.07294,
+   1,
+   1,
+   1,
+   1
+  ],
+  "coef": [
+   0.721573,
+   -1.230485,
+   0,
+   0.771193,
+   0.062179,
+   0,
+   0,
+   0,
+   0
+  ],
+  "intercept": -0.206202
+ }
+}

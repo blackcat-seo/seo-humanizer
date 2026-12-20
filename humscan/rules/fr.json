@@ -1,0 +1,874 @@
+{
+ "lang": "fr",
+ "version": "0.1.0",
+ "license": "CC-BY-4.0",
+ "source": "https://github.com/blackcat-seo/seo-humanizer",
+ "rules": [
+  {
+   "id": "fr.opener.imaginez",
+   "category": "opener",
+   "severity": 2,
+   "pattern": "^(?:imaginez|imaginons)\\b",
+   "scope": "sentence_start",
+   "message": {
+    "en": "Opens on 'Imagine...': a stock hook.",
+    "fr": "Ouverture en « Imaginez... » : accroche toute faite."
+   },
+   "fix": {
+    "en": "",
+    "fr": "Entrez directement par le fait, le cas ou le chiffre."
+   },
+   "example": {
+    "before": "Imaginez un site qui attire 10 000 visiteurs par mois.",
+    "after": "En mars, le site a dépassé 10 000 visites, sans publicité."
+   }
+  },
+  {
+   "id": "fr.opener.deja-demande",
+   "category": "opener",
+   "severity": 2,
+   "pattern": "\\bvous (?:êtes|etes)[- ]vous (?:déjà|deja) demandé\\b",
+   "scope": "text",
+   "message": {
+    "en": "Rhetorical 'Have you ever wondered' hook.",
+    "fr": "Question rhétorique « Vous êtes-vous déjà demandé »."
+   },
+   "fix": {
+    "en": "",
+    "fr": "Posez la vraie question du lecteur, ou supprimez."
+   }
+  },
+  {
+   "id": "fr.opener.saviez-vous",
+   "category": "opener",
+   "severity": 2,
+   "pattern": "\\bsaviez[- ]vous (?:que|qu')",
+   "scope": "text",
+   "message": {
+    "en": "'Did you know' hook.",
+    "fr": "Accroche « Saviez-vous que »."
+   },
+   "fix": {
+    "en": "",
+    "fr": "Donnez le fait, sans le mettre en devinette."
+   }
+  },
+  {
+   "id": "fr.opener.monde-ou",
+   "category": "opener",
+   "severity": 3,
+   "pattern": "\\bdans un monde (?:où|ou|en constante|en perpétuelle|en pleine|qui ne cesse)",
+   "scope": "text",
+   "message": {
+    "en": "'In a world where...' framing.",
+    "fr": "Cadrage « Dans un monde où... »."
+   },
+   "fix": {
+    "en": "",
+    "fr": "Supprimez le décor, commencez au sujet."
+   }
+  },
+  {
+   "id": "fr.opener.ere",
+   "category": "opener",
+   "severity": 2,
+   "pattern": "\\bà l'(?:ère|heure) (?:du |de la |des |numérique|digitale?|où|actuelle|de l'intelligence)",
+   "scope": "text",
+   "message": {
+    "en": "'In the age of...' framing.",
+    "fr": "Cadrage « À l'ère du... / À l'heure où... »."
+   },
+   "fix": {
+    "en": "",
+    "fr": "Datez précisément ou supprimez."
+   }
+  },
+  {
+   "id": "fr.opener.de-nos-jours",
+   "category": "opener",
+   "severity": 1,
+   "pattern": "\\bde nos jours\\b",
+   "scope": "text",
+   "allow_per_1000": 1,
+   "message": {
+    "en": "Vague 'nowadays'.",
+    "fr": "« De nos jours » : repère temporel vague."
+   },
+   "fix": {
+    "en": "",
+    "fr": "Donnez une date ou une période précise."
+   }
+  },
+  {
+   "id": "fr.opener.plus-que-jamais",
+   "category": "opener",
+   "severity": 2,
+   "pattern": "\\bplus que jamais\\b",
+   "scope": "text",
+   "message": {
+    "en": "'More than ever' inflation.",
+    "fr": "Emphase « plus que jamais »."
+   },
+   "fix": {
+    "en": "",
+    "fr": "Dites ce qui a changé, et quand."
+   }
+  },
+  {
+   "id": "fr.opener.force-constater",
+   "category": "opener",
+   "severity": 2,
+   "pattern": "\\bforce est de constater\\b",
+   "scope": "text",
+   "message": {
+    "en": "'One must acknowledge' filler.",
+    "fr": "Formule « Force est de constater »."
+   },
+   "fix": {
+    "en": "",
+    "fr": "Énoncez le constat directement."
+   }
+  },
+  {
+   "id": "fr.opener.il-convient",
+   "category": "opener",
+   "severity": 3,
+   "pattern": "\\bil (?:convient|est (?:important|essentiel|crucial|primordial|capital|nécessaire|utile|bon)) de (?:noter|souligner|rappeler|comprendre|mentionner|préciser|garder à l'esprit|prendre en compte)\\b",
+   "scope": "text",
+   "message": {
+    "en": "'It is important to note' filler.",
+    "fr": "Remplissage « Il est important de noter / Il convient de souligner »."
+   },
+   "fix": {
+    "en": "",
+    "fr": "Supprimez la formule et gardez l'information."
+   },
+   "example": {
+    "before": "Il est important de noter que le délai est de 30 jours.",
+    "after": "Le délai est de 30 jours."
+   }
+  },
+  {
+   "id": "fr.opener.va-sans-dire",
+   "category": "opener",
+   "severity": 2,
+   "pattern": "\\bil va sans dire\\b|\\bcela va sans dire\\b",
+   "scope": "text",
+   "message": {
+    "en": "'It goes without saying'.",
+    "fr": "« Il va sans dire » : si ça va sans dire, ne le dites pas."
+   }
+  },
+  {
+   "id": "fr.opener.sans-plus-tarder",
+   "category": "opener",
+   "severity": 2,
+   "pattern": "\\bsans plus (?:tarder|attendre)\\b",
+   "scope": "text",
+   "message": {
+    "en": "'Without further ado'.",
+    "fr": "« Sans plus tarder » : transition vide."
+   }
+  },
+  {
+   "id": "fr.opener.plongeons",
+   "category": "opener",
+   "severity": 3,
+   "pattern": "\\b(?:plongeons|plongez|plongeant|plonger) (?:dans|au cœur|au coeur|ensemble)\\b",
+   "scope": "text",
+   "message": {
+    "en": "'Let's dive into' (the French 'delve').",
+    "fr": "« Plongeons dans... » : l'équivalent français de « delve »."
+   },
+   "fix": {
+    "en": "",
+    "fr": "Commencez simplement par le premier point."
+   }
+  },
+  {
+   "id": "fr.opener.explorons",
+   "category": "opener",
+   "severity": 1,
+   "pattern": "^(?:explorons|découvrons|voyons ensemble|penchons-nous)\\b",
+   "scope": "sentence_start",
+   "allow_per_1000": 1,
+   "message": {
+    "en": "'Let's explore' opener.",
+    "fr": "Ouverture « Explorons / Découvrons ensemble »."
+   }
+  },
+  {
+   "id": "fr.opener.que-vous-soyez",
+   "category": "opener",
+   "severity": 2,
+   "pattern": "\\bque vous soyez (?:un |une |des )?[^,.;!?]{1,40}? ou (?:un |une |des )?",
+   "scope": "text",
+   "message": {
+    "en": "'Whether you are X or Y' audience sweep.",
+    "fr": "Balayage d'audience « Que vous soyez X ou Y »."
+   },
+   "fix": {
+    "en": "",
+    "fr": "Parlez à un lecteur précis."
+   },
+   "example": {
+    "before": "Que vous soyez débutant ou expert, ce guide est fait pour vous.",
+    "after": "Ce guide suppose que vous savez déjà lire un rapport Search Console."
+   }
+  },
+  {
+   "id": "fr.meta.cet-article",
+   "category": "meta",
+   "severity": 2,
+   "pattern": "\\bdans (?:cet|ce présent|ce|le présent) (?:article|guide|billet|texte|dossier)\\b",
+   "scope": "text",
+   "allow_per_1000": 1,
+   "message": {
+    "en": "Text describes itself ('In this article').",
+    "fr": "Le texte se commente (« Dans cet article »)."
+   },
+   "fix": {
+    "en": "",
+    "fr": "Le titre annonce déjà le sujet : entrez dedans."
+   }
+  },
+  {
+   "id": "fr.meta.nous-allons",
+   "category": "meta",
+   "severity": 2,
+   "pattern": "\\b(?:nous allons|je vais|on va|vous allez) (?:voir|explorer|aborder|découvrir|examiner|passer en revue|analyser|détailler)\\b",
+   "scope": "text",
+   "message": {
+    "en": "Announces what the text will do.",
+    "fr": "Annonce de plan (« nous allons voir »)."
+   }
+  },
+  {
+   "id": "fr.meta.comme-vu",
+   "category": "meta",
+   "severity": 2,
+   "pattern": "\\bcomme (?:nous l'avons|on l'a|nous avons|vu) (?:vu|évoqué|mentionné|plus haut|précédemment)\\b|\\bcomme (?:mentionné|évoqué|indiqué) (?:plus haut|précédemment|ci-dessus)\\b",
+   "scope": "text",
+   "message": {
+    "en": "Back-reference to earlier text.",
+    "fr": "Renvoi interne (« comme nous l'avons vu »)."
+   }
+  },
+  {
+   "id": "fr.meta.guide-complet",
+   "category": "meta",
+   "severity": 2,
+   "pattern": "\\b(?:ce|notre|le) guide (?:complet|ultime|définitif|exhaustif)\\b",
+   "scope": "text",
+   "message": {
+    "en": "'Ultimate guide' self-labelling.",
+    "fr": "Auto-qualification « guide complet / ultime »."
+   }
+  },
+  {
+   "id": "fr.chat.bien-sur",
+   "category": "chat",
+   "severity": 3,
+   "pattern": "^(?:bien sûr|absolument|certainement|excellente question|très bonne question|avec plaisir)\\s*[!,.]",
+   "scope": "sentence_start",
+   "message": {
+    "en": "Chatbot reply opener left in the text.",
+    "fr": "Ouverture de réponse de chatbot restée dans le texte."
+   }
+  },
+  {
+   "id": "fr.chat.espere-aide",
+   "category": "chat",
+   "severity": 3,
+   "pattern": "\\bj'espère que (?:cela|ceci|ce|cet article|ce guide|ces conseils) (?:vous )?(?:aide|aidera|a aidé|éclaire|vous sera utile|répond)",
+   "scope": "text",
+   "message": {
+    "en": "'I hope this helps'.",
+    "fr": "« J'espère que cela vous aide »."
+   }
+  },
+  {
+   "id": "fr.chat.hesitez",
+   "category": "chat",
+   "severity": 1,
+   "pattern": "\\bn'hésitez pas à\\b",
+   "scope": "text",
+   "allow_per_1000": 1,
+   "message": {
+    "en": "'Don't hesitate to' call to action.",
+    "fr": "« N'hésitez pas à » : appel à l'action réflexe."
+   },
+   "fix": {
+    "en": "",
+    "fr": "Dites ce que le lecteur gagne à le faire."
+   }
+  },
+  {
+   "id": "fr.chat.voici",
+   "category": "chat",
+   "severity": 3,
+   "pattern": "^voici (?:un|une|quelques|le|la|les) (?:article|texte|version|réponse|proposition|résumé|exemple de texte)\\b",
+   "scope": "sentence_start",
+   "message": {
+    "en": "Generation preamble ('Here is an article').",
+    "fr": "Préambule de génération (« Voici un article »)."
+   }
+  },
+  {
+   "id": "fr.chat.en-tant-que-ia",
+   "category": "chat",
+   "severity": 3,
+   "pattern": "\\ben tant qu'(?:ia|intelligence artificielle|assistant|modèle de langage)\\b|\\b(?:à la date de|selon) ma (?:dernière )?mise à jour\\b|\\bje n'ai pas accès (?:à|aux) (?:internet|données en temps réel)",
+   "scope": "text",
+   "message": {
+    "en": "Model disclaimer left in the text.",
+    "fr": "Avertissement de modèle resté dans le texte."
+   }
+  },
+  {
+   "id": "fr.vocab.intensifs",
+   "category": "vocabulary",
+   "severity": 1,
+   "pattern": "\\b(?:crucial|cruciale|cruciaux|cruciales|primordial|primordiale|primordiaux|primordiales|essentiel|essentielle|essentiels|essentielles|fondamental|fondamentale|fondamentaux|fondamentales|incontournable|incontournables|indispensable|indispensables|vital|vitale|vitaux|vitales)\\b",
+   "scope": "text",
+   "allow_per_1000": 3,
+   "message": {
+    "en": "Intensifier overuse (crucial, essential...).",
+    "fr": "Abus d'intensifs (crucial, essentiel, incontournable...)."
+   },
+   "fix": {
+    "en": "",
+    "fr": "Gardez-en un, remplacez les autres par la raison concrète."
+   }
+  },
+  {
+   "id": "fr.vocab.role-cle",
+   "category": "significance",
+   "severity": 3,
+   "pattern": "\\bjoue(?:nt|r)? un rôle (?:clé|crucial|essentiel|central|majeur|déterminant|prépondérant|fondamental|primordial|important)\\b",
+   "scope": "text",
+   "message": {
+    "en": "'Plays a key role' inflation.",
+    "fr": "Emphase « joue un rôle clé »."
+   },
+   "fix": {
+    "en": "",
+    "fr": "Dites ce que ça fait, concrètement."
+   },
+   "example": {
+    "before": "Le maillage interne joue un rôle clé dans le référencement.",
+    "after": "Le maillage interne dit à Google quelles pages comptent."
+   }
+  },
+  {
+   "id": "fr.vocab.temoigne",
+   "category": "significance",
+   "severity": 2,
+   "pattern": "\\btémoign(?:e|ent|ant|ait) d(?:e|u|es|')|\\best (?:un|le) témoignage d",
+   "scope": "text",
+   "message": {
+    "en": "'Is a testament to'.",
+    "fr": "« Témoigne de » : emphase sur la portée."
+   }
+  },
+  {
+   "id": "fr.vocab.souligne",
+   "category": "significance",
+   "severity": 2,
+   "pattern": "\\b(?:soulign|met en lumière|met en exergue|met en évidence|illustr)\\w* (?:l'importance|la nécessité|le rôle|la place)\\b",
+   "scope": "text",
+   "message": {
+    "en": "'Underscores the importance' inflation.",
+    "fr": "« Souligne l'importance de... »."
+   }
+  },
+  {
+   "id": "fr.vocab.tournant",
+   "category": "significance",
+   "severity": 2,
+   "pattern": "\\b(?:marque|constitue|représente)n?t? un tournant\\b|\\bun tournant (?:majeur|décisif|historique)\\b",
+   "scope": "text",
+   "message": {
+    "en": "'Marks a turning point'.",
+    "fr": "« Marque un tournant »."
+   }
+  },
+  {
+   "id": "fr.vocab.constante-evolution",
+   "category": "significance",
+   "severity": 3,
+   "pattern": "\\ben (?:constante|perpétuelle|permanente|pleine) (?:évolution|mutation|transformation)\\b|\\bne cesse d'évoluer\\b",
+   "scope": "text",
+   "message": {
+    "en": "'Ever-evolving' cliché.",
+    "fr": "Cliché « en constante évolution »."
+   }
+  },
+  {
+   "id": "fr.vocab.paysage",
+   "category": "vocabulary",
+   "severity": 2,
+   "pattern": "\\b(?:le|un|du|au) paysage (?:numérique|digital|concurrentiel|actuel|marketing|médiatique|technologique|économique|du|de la|des|de l')",
+   "scope": "text",
+   "message": {
+    "en": "Abstract 'landscape'.",
+    "fr": "« Paysage » abstrait (le paysage numérique...)."
+   }
+  },
+  {
+   "id": "fr.vocab.naviguer",
+   "category": "vocabulary",
+   "severity": 2,
+   "pattern": "\\bnavigu\\w* (?:dans|à travers|parmi|au milieu de|entre) (?:les|la|le|l'|ce|cette|ces)\\b(?!\\s*(?:site|menu|page|onglet|interface))",
+   "scope": "text",
+   "message": {
+    "en": "Figurative 'navigate'.",
+    "fr": "« Naviguer dans » au sens figuré."
+   }
+  },
+  {
+   "id": "fr.vocab.meandres",
+   "category": "vocabulary",
+   "severity": 2,
+   "pattern": "\\b(?:les méandres|les arcanes|les rouages|les subtilités|les complexités) d",
+   "scope": "text",
+   "message": {
+    "en": "'The intricacies of' cliché.",
+    "fr": "Cliché « les méandres / arcanes / subtilités de »."
+   }
+  },
+  {
+   "id": "fr.vocab.potentiel",
+   "category": "vocabulary",
+   "severity": 2,
+   "pattern": "\\b(?:libér|exploit|débloqu|révél)\\w* (?:tout |pleinement )?(?:le|son|votre|leur) (?:plein )?potentiel\\b",
+   "scope": "text",
+   "message": {
+    "en": "'Unlock the full potential'.",
+    "fr": "« Libérer tout le potentiel »."
+   }
+  },
+  {
+   "id": "fr.vocab.revolution",
+   "category": "vocabulary",
+   "severity": 2,
+   "pattern": "\\brévolutionn(?:er|e|ent|ant|aire|aires)\\b|\\bchanger la donne\\b|\\bgame[- ]changer\\b",
+   "scope": "text",
+   "message": {
+    "en": "Revolution/game-changer hype.",
+    "fr": "Battage « révolutionner / changer la donne »."
+   }
+  },
+  {
+   "id": "fr.vocab.eventail",
+   "category": "vocabulary",
+   "severity": 2,
+   "pattern": "\\b(?:un large éventail|une (?:large )?palette|une myriade|une pléthore|une multitude|une panoplie) d",
+   "scope": "text",
+   "message": {
+    "en": "'A wide range of' filler.",
+    "fr": "Remplissage « un large éventail de / une myriade de »."
+   }
+  },
+  {
+   "id": "fr.vocab.tapisserie",
+   "category": "vocabulary",
+   "severity": 3,
+   "pattern": "\\b(?:tapisserie|mosaïque|kaléidoscope|symphonie|alchimie) (?:de|d'|des)\\b",
+   "scope": "text",
+   "message": {
+    "en": "Tapestry-style metaphor.",
+    "fr": "Métaphore « tapisserie / mosaïque / symphonie de »."
+   }
+  },
+  {
+   "id": "fr.vocab.pierre-angulaire",
+   "category": "vocabulary",
+   "severity": 2,
+   "pattern": "\\bpierre angulaire\\b|\\bclé de voûte\\b|\\bpilier (?:central|essentiel|fondamental)\\b",
+   "scope": "text",
+   "message": {
+    "en": "'Cornerstone' cliché.",
+    "fr": "Cliché « pierre angulaire / clé de voûte »."
+   }
+  },
+  {
+   "id": "fr.vocab.ouvre-voie",
+   "category": "vocabulary",
+   "severity": 2,
+   "pattern": "\\bouvr\\w* la voie (?:à|aux|vers)\\b|\\bpav\\w* la voie\\b",
+   "scope": "text",
+   "message": {
+    "en": "'Paves the way for'.",
+    "fr": "« Ouvre la voie à »."
+   }
+  },
+  {
+   "id": "fr.vocab.equilibre",
+   "category": "vocabulary",
+   "severity": 2,
+   "pattern": "\\b(?:un subtil|le juste|un délicat|un fragile) équilibre\\b",
+   "scope": "text",
+   "message": {
+    "en": "'A delicate balance'.",
+    "fr": "« Un subtil équilibre »."
+   }
+  },
+  {
+   "id": "fr.vocab.holistique",
+   "category": "vocabulary",
+   "severity": 2,
+   "pattern": "\\b(?:holistique|synergie|synergique|écosystème (?:digital|numérique|global)|levier (?:de croissance|stratégique|majeur|puissant))\\w*",
+   "scope": "text",
+   "message": {
+    "en": "Consulting jargon (holistic, synergy, lever).",
+    "fr": "Jargon de consultant (holistique, synergie, levier de croissance)."
+   }
+  },
+  {
+   "id": "fr.vocab.atout",
+   "category": "promo",
+   "severity": 2,
+   "pattern": "\\b(?:un |de )?(?:véritable|réel|vrai|précieux|formidable) (?:atout|allié|levier|tremplin|joyau|trésor|catalyseur)\\b|\\batout (?:majeur|de taille|indéniable)\\b",
+   "scope": "text",
+   "message": {
+    "en": "'A real asset' puffery.",
+    "fr": "Emphase « un véritable atout / allié »."
+   }
+  },
+  {
+   "id": "fr.vocab.propulser",
+   "category": "promo",
+   "severity": 2,
+   "pattern": "\\b(?:propuls|boost|décupl|sublim|élev)\\w* (?:votre|vos|votre propre|ton|tes) \\w+",
+   "scope": "text",
+   "message": {
+    "en": "'Boost your X' hype verb.",
+    "fr": "Verbe de battage « propulser / booster votre... »."
+   }
+  },
+  {
+   "id": "fr.vocab.avant-garde",
+   "category": "promo",
+   "severity": 1,
+   "pattern": "\\bà l'avant-garde\\b|\\bà la pointe de\\b|\\bde pointe\\b",
+   "scope": "text",
+   "allow_per_1000": 1,
+   "message": {
+    "en": "'Cutting-edge' puffery.",
+    "fr": "« À la pointe / d'avant-garde »."
+   }
+  },
+  {
+   "id": "fr.promo.niche",
+   "category": "promo",
+   "severity": 3,
+   "pattern": "\\bniché(?:e|s|es)? (?:au cœur|au coeur|dans|entre|à)\\b|\\bau cœur (?:même )?(?:de la nature|d'un écrin|d'un cadre)\\b",
+   "scope": "text",
+   "message": {
+    "en": "'Nestled in the heart of' travel-brochure tone.",
+    "fr": "Ton de brochure « niché au cœur de »."
+   }
+  },
+  {
+   "id": "fr.promo.souffle",
+   "category": "promo",
+   "severity": 3,
+   "pattern": "\\bà couper le souffle\\b|\\bépoustouflant\\w*|\\bun (?:véritable )?(?:joyau|écrin|havre de paix|paradis)\\b|\\bune expérience (?:inoubliable|unique|inégalée|hors du commun)\\b",
+   "scope": "text",
+   "message": {
+    "en": "Breathtaking/jewel puffery.",
+    "fr": "Superlatifs « à couper le souffle / véritable joyau »."
+   }
+  },
+  {
+   "id": "fr.promo.riche",
+   "category": "promo",
+   "severity": 2,
+   "pattern": "\\b(?:riche|fort) (?:patrimoine|histoire|héritage|tradition|savoir-faire)\\b|\\bpatrimoine (?:riche|exceptionnel|unique)\\b",
+   "scope": "text",
+   "message": {
+    "en": "'Rich heritage' puffery.",
+    "fr": "« Riche patrimoine / histoire »."
+   }
+  },
+  {
+   "id": "fr.promo.experience",
+   "category": "promo",
+   "severity": 1,
+   "pattern": "\\b(?:une|offrir une|vivre une) expérience (?:client |utilisateur )?(?:optimale|fluide|sans couture|enrichissante|exceptionnelle|personnalisée)\\b",
+   "scope": "text",
+   "message": {
+    "en": "'Seamless experience' copy.",
+    "fr": "« Une expérience fluide / optimale »."
+   }
+  },
+  {
+   "id": "fr.syntax.pas-x-mais-y",
+   "category": "parallelism",
+   "severity": 2,
+   "pattern": "\\b(?:ce n'est|il ne s'agit|cela n'est|ce ne sont|ça n'est) (?:pas|plus) (?:seulement |simplement |uniquement |juste |qu'une question de )?[^.;:!?\\n]{1,70}?[,;:]\\s*(?:c'est|il s'agit|mais|ce sont|c'était)\\b",
+   "scope": "text",
+   "message": {
+    "en": "Negate-then-assert ('It's not X, it's Y').",
+    "fr": "Antithèse réflexe « Ce n'est pas X, c'est Y »."
+   },
+   "fix": {
+    "en": "",
+    "fr": "Dites ce que c'est, sans d'abord dire ce que ce n'est pas."
+   },
+   "example": {
+    "before": "Ce n'est pas un simple outil, c'est un partenaire de croissance.",
+    "after": "L'outil remplace trois exports manuels par semaine."
+   },
+   "allow_per_1000": 1
+  },
+  {
+   "id": "fr.syntax.non-seulement",
+   "category": "parallelism",
+   "severity": 2,
+   "pattern": "\\bnon seulement\\b[^.!?\\n]{1,140}?\\bmais (?:aussi|également|encore|surtout)\\b",
+   "scope": "text",
+   "allow_per_1000": 1,
+   "message": {
+    "en": "'Not only... but also'.",
+    "fr": "« Non seulement... mais aussi »."
+   }
+  },
+  {
+   "id": "fr.syntax.plus-quun",
+   "category": "parallelism",
+   "severity": 2,
+   "pattern": "\\bplus qu'(?:un|une|de simples?) [^,.;\\n]{1,40}[,:]\\s*(?:c'est|il s'agit|un|une)\\b|\\bbien plus qu'(?:un|une) ",
+   "scope": "text",
+   "message": {
+    "en": "'More than a X, it's a Y'.",
+    "fr": "« Plus qu'un X, c'est un Y »."
+   }
+  },
+  {
+   "id": "fr.syntax.participe-final",
+   "category": "participle",
+   "severity": 2,
+   "pattern": ",\\s+(?:soulignant|renforçant|témoignant|reflétant|illustrant|symbolisant|contribuant|consolidant|favorisant|marquant|confirmant|démontrant|offrant ainsi|permettant ainsi|garantissant ainsi|assurant ainsi|créant ainsi|ouvrant ainsi)\\b",
+   "scope": "text",
+   "message": {
+    "en": "Trailing participle that adds fake depth (', highlighting...').",
+    "fr": "Participe présent de fin de phrase qui ajoute une fausse profondeur (« , soulignant... »)."
+   },
+   "fix": {
+    "en": "",
+    "fr": "Coupez la phrase, ou dites qui affirme ce lien."
+   },
+   "example": {
+    "before": "Le chiffre d'affaires a progressé de 12 %, témoignant de la solidité du modèle.",
+    "after": "Le chiffre d'affaires a progressé de 12 %."
+   }
+  },
+  {
+   "id": "fr.syntax.se-positionne",
+   "category": "copula",
+   "severity": 2,
+   "pattern": "\\b(?:se positionne|s'impose|se présente|se veut|s'affirme|se révèle|s'érige|se pose)n?t? (?:comme|en)\\b",
+   "scope": "text",
+   "allow_per_1000": 1,
+   "message": {
+    "en": "Copula avoidance ('positions itself as').",
+    "fr": "Évitement de « est » (« se positionne comme »)."
+   },
+   "fix": {
+    "en": "",
+    "fr": "Écrivez « est », ou montrez-le."
+   }
+  },
+  {
+   "id": "fr.syntax.constitue",
+   "category": "copula",
+   "severity": 1,
+   "pattern": "\\b(?:constitue|représente)n?t? (?:un|une) (?:véritable|réel|réelle|vrai|vraie|excellent|excellente|formidable)\\b",
+   "scope": "text",
+   "message": {
+    "en": "'Constitutes a true...'.",
+    "fr": "« Constitue un véritable... »."
+   }
+  },
+  {
+   "id": "fr.syntax.triplet-gerondif",
+   "category": "parallelism",
+   "severity": 1,
+   "pattern": "\\ben \\w+ant\\b[^.!?\\n]{1,60}, en \\w+ant\\b[^.!?\\n]{1,60}(?:,| et) en \\w+ant\\b",
+   "scope": "text",
+   "message": {
+    "en": "Three stacked gerunds.",
+    "fr": "Trois gérondifs empilés (en X-ant, en Y-ant et en Z-ant)."
+   }
+  },
+  {
+   "id": "fr.vague.experts",
+   "category": "vague",
+   "severity": 2,
+   "pattern": "\\b(?:selon|d'après|pour) (?:les|de nombreux|certains|plusieurs|beaucoup d') ?(?:experts|spécialistes|études|observateurs|analystes|professionnels)\\b|\\bles experts (?:s'accordent|estiment|recommandent|affirment)\\b",
+   "scope": "text",
+   "message": {
+    "en": "Vague authority ('experts say').",
+    "fr": "Autorité vague (« selon les experts »)."
+   },
+   "fix": {
+    "en": "",
+    "fr": "Nommez la source, la date, le chiffre."
+   }
+  },
+  {
+   "id": "fr.vague.etudes",
+   "category": "vague",
+   "severity": 2,
+   "pattern": "\\b(?:de nombreuses|plusieurs|diverses|certaines|des) (?:études|recherches|enquêtes) (?:montrent|démontrent|suggèrent|indiquent|prouvent|révèlent)\\b|\\bil est (?:largement|communément|généralement) (?:admis|reconnu|accepté)\\b",
+   "scope": "text",
+   "message": {
+    "en": "Unsourced 'studies show'.",
+    "fr": "« Des études montrent » sans source."
+   }
+  },
+  {
+   "id": "fr.hedge.attenuation",
+   "category": "hedge",
+   "severity": 1,
+   "pattern": "\\b(?:il semblerait|il se pourrait|potentiellement|dans une certaine mesure|en quelque sorte|d'une certaine manière|relativement)\\b",
+   "scope": "text",
+   "allow_per_1000": 2,
+   "message": {
+    "en": "Hedging pile-up.",
+    "fr": "Accumulation d'atténuations."
+   }
+  },
+  {
+   "id": "fr.close.conclusion",
+   "category": "conclusion",
+   "severity": 2,
+   "pattern": "\\b(?:en conclusion|pour conclure|en résumé|pour résumer|en somme|en définitive|tout compte fait|pour faire court)\\b",
+   "scope": "text",
+   "allow_per_1000": 1,
+   "message": {
+    "en": "Signposted conclusion.",
+    "fr": "Conclusion signalée (« En conclusion / En résumé »)."
+   },
+   "fix": {
+    "en": "",
+    "fr": "Finissez sur le dernier point utile, pas sur un résumé."
+   }
+  },
+  {
+   "id": "fr.close.avenir",
+   "category": "conclusion",
+   "severity": 3,
+   "pattern": "\\bl'avenir s'annonce (?:prometteur|radieux|brillant|passionnant)\\b|\\bseul l'avenir (?:nous le dira|le dira)\\b|\\bune chose est (?:sûre|certaine)\\b|\\ble (?:jeu|meilleur) (?:en vaut la chandelle|reste à venir)\\b",
+   "scope": "text",
+   "message": {
+    "en": "Generic upbeat closer.",
+    "fr": "Fin générique optimiste (« l'avenir s'annonce prometteur »)."
+   }
+  },
+  {
+   "id": "fr.close.retenir",
+   "category": "lesson",
+   "severity": 2,
+   "pattern": "\\bce qu'il faut retenir\\b|\\bretenez (?:que|bien|surtout)\\b|\\bla (?:clé|morale|leçon) (?:de l'histoire|ici|à retenir|de tout cela)\\b|\\ben fin de compte\\b",
+   "scope": "text",
+   "message": {
+    "en": "Stated lesson / takeaway.",
+    "fr": "Leçon énoncée (« Ce qu'il faut retenir »)."
+   },
+   "fix": {
+    "en": "",
+    "fr": "Énoncez le point une fois, là où il frappe, et ne le répétez pas en conclusion."
+   }
+  },
+  {
+   "id": "fr.close.a-vous",
+   "category": "conclusion",
+   "severity": 1,
+   "pattern": "\\bà vous de jouer\\b|\\bvous avez (?:désormais|maintenant) toutes les cartes en main\\b|\\bvous voilà (?:prêt|paré|armé)\\w*",
+   "scope": "text",
+   "message": {
+    "en": "'Over to you' closer.",
+    "fr": "Fin « À vous de jouer / toutes les cartes en main »."
+   }
+  },
+  {
+   "id": "fr.typo.tiret-cadratin",
+   "category": "typography",
+   "severity": 2,
+   "pattern": "—",
+   "scope": "text",
+   "profile": "web",
+   "message": {
+    "en": "Em dash. House-style rule (web profile): in French news, dashes are more frequent in human text than in AI text.",
+    "fr": "Tiret cadratin (—). Règle de style maison (profil web) : dans la presse française, le tiret est plus fréquent chez les humains que chez l'IA."
+   },
+   "fix": {
+    "en": "",
+    "fr": "Virgule, deux-points, parenthèses ou point."
+   }
+  },
+  {
+   "id": "fr.typo.tiret-demi",
+   "category": "typography",
+   "severity": 2,
+   "pattern": "(?<![0-9])\\s–\\s|\\s–(?![0-9])",
+   "scope": "text",
+   "profile": "web",
+   "message": {
+    "en": "En dash used as a dash. House-style rule (web profile): in French news, dashes are more frequent in human text than in AI text.",
+    "fr": "Demi-cadratin (–) utilisé comme tiret. Règle de style maison (profil web) : dans la presse française, le tiret est plus fréquent chez les humains que chez l'IA."
+   }
+  },
+  {
+   "id": "fr.typo.deux-points-titre",
+   "category": "format",
+   "severity": 1,
+   "pattern": "^[^:\\n]{3,60}\\s?:\\s[^\\n]+$",
+   "scope": "heading",
+   "allow_per_1000": 2,
+   "message": {
+    "en": "Heading built as 'Topic: subtitle'.",
+    "fr": "Titre en « Sujet : sous-titre »."
+   }
+  },
+  {
+   "id": "fr.format.gras",
+   "category": "format",
+   "severity": 1,
+   "pattern": "\\*\\*[^*\\n]{1,80}\\*\\*|__[^_\\n]{1,80}__",
+   "scope": "raw",
+   "allow_per_1000": 6,
+   "message": {
+    "en": "Bold overuse.",
+    "fr": "Abus de gras."
+   }
+  },
+  {
+   "id": "fr.format.liste-intitule",
+   "category": "format",
+   "severity": 2,
+   "pattern": "^\\s*(?:[-*+]|\\d+[.)])\\s+\\*\\*[^*\\n]{1,50}\\*\\*\\s*:?",
+   "scope": "raw",
+   "allow_per_1000": 3,
+   "message": {
+    "en": "Bullets that all start with a bold label.",
+    "fr": "Puces qui commencent toutes par un intitulé en gras."
+   }
+  },
+  {
+   "id": "fr.format.titre-gabarit",
+   "category": "structure",
+   "severity": 1,
+   "pattern": "^(?:pourquoi [^?\\n]{1,60} (?:est|sont) (?:important|essentiel|crucial|indispensable)|les (?:avantages|bénéfices|enjeux|défis) d|l'avenir d|comment fonctionne|qu'est-ce qu|conclusion\\s*$|introduction\\s*$|en conclusion)",
+   "scope": "heading",
+   "allow_per_1000": 1,
+   "message": {
+    "en": "Template heading ('Why X matters', 'The benefits of').",
+    "fr": "Titre gabarit (« Pourquoi X est important », « Les avantages de »)."
+   }
+  }
+ ]
+}
