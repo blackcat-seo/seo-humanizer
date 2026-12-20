@@ -1,0 +1,597 @@
+{
+ "_about": "Results of benchmark/calibrate.js with rules v0.1.0 (67 FR / 57 EN), profile neutral, texts of 80+ words (150+ for web pages). Score thresholds: below 30 = AI-like, 50 and up = human-like. rule_penalized_pct = share of texts where the rule is above its allowance: [AI news, human news, human web pages].",
+ "fr": {
+  "cv_auc_news": 0.86,
+  "auc_news": 0.862,
+  "auc_qa_heldout": 0.734,
+  "rates": {
+   "news_ai": {
+    "n": 1340,
+    "below30": 49.1,
+    "below50": 74.8,
+    "median": 30.4
+   },
+   "news_human": {
+    "n": 718,
+    "below30": 6.1,
+    "below50": 12.4,
+    "median": 65.6
+   },
+   "web_human": {
+    "n": 800,
+    "below30": 0.9,
+    "below50": 2.6,
+    "median": 91.2
+   },
+   "qa_ai": {
+    "n": 208,
+    "below30": 42.8,
+    "below50": 61.1,
+    "median": 38.2
+   },
+   "qa_human": {
+    "n": 824,
+    "below30": 6.7,
+    "below50": 9.6,
+    "median": 60.8
+   }
+  },
+  "feature_auc_news": {
+   "lexical_density": 0.726,
+   "sentence_len_cv": 0.193,
+   "mattr": 0.106,
+   "transition_rate": 0.672,
+   "triplets_per_1000": 0.529,
+   "numbers_per_1000": 0.318,
+   "named_per_1000": 0.254,
+   "first_person_per_1000": 0.489,
+   "mean_sentence_len": 0.472
+  },
+  "rule_penalized_pct": {
+   "fr.opener.imaginez": [
+    0.3,
+    0,
+    0.5
+   ],
+   "fr.opener.saviez-vous": [
+    0.1,
+    0,
+    0.1
+   ],
+   "fr.opener.monde-ou": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "fr.opener.ere": [
+    0.9,
+    0.1,
+    0.4
+   ],
+   "fr.opener.plus-que-jamais": [
+    0.2,
+    0.3,
+    0.8
+   ],
+   "fr.opener.force-constater": [
+    0,
+    0.1,
+    0.1
+   ],
+   "fr.opener.il-convient": [
+    3.9,
+    0,
+    0.5
+   ],
+   "fr.opener.va-sans-dire": [
+    0,
+    0.1,
+    0.1
+   ],
+   "fr.opener.sans-plus-tarder": [
+    0,
+    0,
+    0.4
+   ],
+   "fr.opener.plongeons": [
+    0.9,
+    0,
+    0.5
+   ],
+   "fr.opener.que-vous-soyez": [
+    0,
+    0,
+    0.3
+   ],
+   "fr.meta.nous-allons": [
+    0.3,
+    0,
+    0.3
+   ],
+   "fr.meta.comme-vu": [
+    0.4,
+    0,
+    0.1
+   ],
+   "fr.chat.bien-sur": [
+    3.1,
+    0.6,
+    0.4
+   ],
+   "fr.chat.espere-aide": [
+    0.1,
+    0,
+    0
+   ],
+   "fr.chat.hesitez": [
+    0.1,
+    0,
+    0.1
+   ],
+   "fr.chat.voici": [
+    0.1,
+    0,
+    0
+   ],
+   "fr.chat.en-tant-que-ia": [
+    0,
+    0.1,
+    0.1
+   ],
+   "fr.vocab.intensifs": [
+    6.2,
+    0.1,
+    1.1
+   ],
+   "fr.vocab.role-cle": [
+    1.7,
+    0.1,
+    0.1
+   ],
+   "fr.vocab.temoigne": [
+    2.5,
+    0,
+    0.3
+   ],
+   "fr.vocab.souligne": [
+    19,
+    0,
+    0
+   ],
+   "fr.vocab.tournant": [
+    0.1,
+    0,
+    0
+   ],
+   "fr.vocab.constante-evolution": [
+    1.4,
+    0,
+    0.4
+   ],
+   "fr.vocab.paysage": [
+    1.8,
+    0,
+    0
+   ],
+   "fr.vocab.naviguer": [
+    2.7,
+    0,
+    0.1
+   ],
+   "fr.vocab.meandres": [
+    1.2,
+    0.1,
+    0.3
+   ],
+   "fr.vocab.revolution": [
+    1,
+    0.3,
+    1
+   ],
+   "fr.vocab.eventail": [
+    0.7,
+    0.3,
+    0.8
+   ],
+   "fr.vocab.tapisserie": [
+    0.1,
+    0,
+    0
+   ],
+   "fr.vocab.pierre-angulaire": [
+    0.1,
+    0.3,
+    0
+   ],
+   "fr.vocab.ouvre-voie": [
+    0.2,
+    0.1,
+    0
+   ],
+   "fr.vocab.holistique": [
+    0.4,
+    0.3,
+    0.1
+   ],
+   "fr.vocab.atout": [
+    0.1,
+    0,
+    0.1
+   ],
+   "fr.vocab.propulser": [
+    0,
+    0,
+    0.3
+   ],
+   "fr.vocab.avant-garde": [
+    0.3,
+    0,
+    0.1
+   ],
+   "fr.promo.niche": [
+    0,
+    0,
+    0.5
+   ],
+   "fr.promo.souffle": [
+    1.7,
+    0.1,
+    1.3
+   ],
+   "fr.promo.riche": [
+    0.4,
+    0,
+    0.1
+   ],
+   "fr.promo.experience": [
+    0.5,
+    0,
+    0
+   ],
+   "fr.syntax.pas-x-mais-y": [
+    0.1,
+    0,
+    0
+   ],
+   "fr.syntax.non-seulement": [
+    0.3,
+    0,
+    0
+   ],
+   "fr.syntax.plus-quun": [
+    0.3,
+    0,
+    0.5
+   ],
+   "fr.syntax.participe-final": [
+    19.3,
+    0.3,
+    0.9
+   ],
+   "fr.syntax.constitue": [
+    0,
+    0.1,
+    0
+   ],
+   "fr.syntax.triplet-gerondif": [
+    0.3,
+    0.3,
+    0.1
+   ],
+   "fr.vague.experts": [
+    0.8,
+    0.3,
+    0.4
+   ],
+   "fr.vague.etudes": [
+    0,
+    0.1,
+    0
+   ],
+   "fr.close.conclusion": [
+    0.1,
+    0,
+    0
+   ],
+   "fr.close.avenir": [
+    0.7,
+    0.3,
+    0.4
+   ],
+   "fr.close.retenir": [
+    0.7,
+    0.1,
+    0.1
+   ],
+   "fr.format.gras": [
+    0.2,
+    0,
+    0.3
+   ]
+  }
+ },
+ "en": {
+  "cv_auc_news": 0.862,
+  "auc_news": 0.863,
+  "auc_qa_heldout": 0.818,
+  "rates": {
+   "news_ai": {
+    "n": 898,
+    "below30": 53.7,
+    "below50": 77.2,
+    "median": 27.5
+   },
+   "news_human": {
+    "n": 1500,
+    "below30": 5.7,
+    "below50": 19.5,
+    "median": 71.3
+   },
+   "web_human": {
+    "n": 800,
+    "below30": 4.1,
+    "below50": 11.6,
+    "median": 84.6
+   },
+   "qa_ai": {
+    "n": 324,
+    "below30": 30.2,
+    "below50": 43.2,
+    "median": 58.7
+   },
+   "qa_human": {
+    "n": 165,
+    "below30": 1.8,
+    "below50": 6.1,
+    "median": 82.6
+   }
+  },
+  "feature_auc_news": {
+   "lexical_density": 0.638,
+   "sentence_len_cv": 0.202,
+   "mattr": 0.15,
+   "transition_rate": 0.692,
+   "triplets_per_1000": 0.557,
+   "numbers_per_1000": 0.262,
+   "named_per_1000": 0.211,
+   "first_person_per_1000": 0.437,
+   "mean_sentence_len": 0.559
+  },
+  "rule_penalized_pct": {
+   "en.opener.imagine": [
+    0.1,
+    0,
+    0
+   ],
+   "en.opener.did-you-know": [
+    0,
+    0,
+    1
+   ],
+   "en.opener.world-where": [
+    1.1,
+    0,
+    0.1
+   ],
+   "en.opener.age-of": [
+    0.2,
+    0.1,
+    0.3
+   ],
+   "en.opener.important-note": [
+    1.1,
+    0.2,
+    0.4
+   ],
+   "en.opener.goes-without": [
+    0,
+    0.1,
+    0.6
+   ],
+   "en.opener.without-ado": [
+    0,
+    0.1,
+    0.1
+   ],
+   "en.opener.delve": [
+    0.3,
+    0,
+    0.5
+   ],
+   "en.opener.whether-youre": [
+    0,
+    0,
+    0.8
+   ],
+   "en.meta.we-will": [
+    0.1,
+    0,
+    0.5
+   ],
+   "en.meta.as-mentioned": [
+    0,
+    0.1,
+    0.6
+   ],
+   "en.chat.sure": [
+    0,
+    0,
+    0.5
+   ],
+   "en.chat.hope-helps": [
+    0,
+    0,
+    0.1
+   ],
+   "en.chat.here-is": [
+    0,
+    0,
+    0.1
+   ],
+   "en.vocab.ai-words": [
+    1.4,
+    0.8,
+    1
+   ],
+   "en.vocab.intensifiers": [
+    10.4,
+    1.1,
+    1.6
+   ],
+   "en.vocab.key-role": [
+    2.8,
+    0.1,
+    0.8
+   ],
+   "en.vocab.testament": [
+    2.8,
+    0,
+    0
+   ],
+   "en.vocab.underscores": [
+    3.6,
+    0.1,
+    0.3
+   ],
+   "en.vocab.landscape": [
+    0,
+    0.1,
+    0.4
+   ],
+   "en.vocab.navigate": [
+    0.2,
+    0,
+    0
+   ],
+   "en.vocab.evolving": [
+    1,
+    0.1,
+    1
+   ],
+   "en.vocab.potential": [
+    0,
+    0.3,
+    0.4
+   ],
+   "en.vocab.revolution": [
+    4.7,
+    0.3,
+    1.4
+   ],
+   "en.vocab.range": [
+    0.3,
+    0,
+    0.3
+   ],
+   "en.vocab.cornerstone": [
+    0,
+    0.1,
+    0.1
+   ],
+   "en.vocab.paves": [
+    1.7,
+    0.3,
+    0.4
+   ],
+   "en.vocab.balance": [
+    0.1,
+    0,
+    0.3
+   ],
+   "en.vocab.jargon": [
+    0.6,
+    0.3,
+    0.4
+   ],
+   "en.promo.nestled": [
+    4.5,
+    0.7,
+    3
+   ],
+   "en.promo.rich": [
+    1.3,
+    0.1,
+    0.4
+   ],
+   "en.promo.cutting-edge": [
+    0,
+    0.1,
+    0.8
+   ],
+   "en.promo.seamless": [
+    0,
+    0.1,
+    0.5
+   ],
+   "en.syntax.not-x-but-y": [
+    0.2,
+    0.1,
+    0
+   ],
+   "en.syntax.not-only": [
+    0.1,
+    0,
+    0.3
+   ],
+   "en.syntax.more-than": [
+    0.1,
+    0,
+    0
+   ],
+   "en.syntax.ing-tail": [
+    2.3,
+    0.9,
+    1.5
+   ],
+   "en.syntax.false-range": [
+    0,
+    0,
+    0.3
+   ],
+   "en.vague.experts": [
+    0.4,
+    0.3,
+    0
+   ],
+   "en.hedge.pileup": [
+    0.3,
+    0,
+    0.1
+   ],
+   "en.close.conclusion": [
+    0.1,
+    0.1,
+    0
+   ],
+   "en.close.future": [
+    1.4,
+    0.3,
+    0.1
+   ],
+   "en.close.lesson": [
+    0,
+    0.3,
+    0
+   ],
+   "en.format.bold": [
+    0,
+    0,
+    0.1
+   ]
+  }
+ },
+ "excluded_from_score": {
+  "mattr": "strong on news (AUC 0.89 FR / 0.85 EN once inverted) but, with it in the model, 19 to 32% of human web pages scored AI-like",
+  "named_per_1000": "genre-dependent (news is dense in proper nouns)",
+  "numbers_per_1000": "genre-dependent",
+  "mean_sentence_len": "no signal on news (AUC 0.47 FR); penalised short, punchy web copy",
+  "first_person_per_1000": "no signal on news"
+ },
+ "removed_rules": {
+  "fr.typo.points-suspension / en.typo.ellipsis": "more frequent in human text",
+  "en.typo.curly": "more frequent in human text (HC3)",
+  "fr.typo.exclamation / en.typo.exclamation": "above allowance on 25% (FR) and 21% (EN) of human web pages",
+  "fr.typo.guillemets-droits": "above allowance on 13% of human French web pages",
+  "en.vague.studies": "more frequent in human news than in AI news"
+ }
+}
