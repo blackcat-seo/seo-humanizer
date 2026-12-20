@@ -1,0 +1,655 @@
+{
+ "lang": "en",
+ "version": "0.1.0",
+ "license": "CC-BY-4.0",
+ "source": "https://github.com/blackcat-seo/seo-humanizer",
+ "rules": [
+  {
+   "id": "en.opener.imagine",
+   "category": "opener",
+   "severity": 1,
+   "pattern": "^imagine\\b",
+   "scope": "sentence_start",
+   "message": {
+    "en": "Opens on 'Imagine...': a stock hook.",
+    "fr": "Ouverture en « Imagine... »."
+   },
+   "allow_per_1000": 1
+  },
+  {
+   "id": "en.opener.ever-wondered",
+   "category": "opener",
+   "severity": 2,
+   "pattern": "\\bhave you ever (?:wondered|asked yourself)\\b",
+   "scope": "text",
+   "message": {
+    "en": "'Have you ever wondered' hook.",
+    "fr": "Accroche « Have you ever wondered »."
+   }
+  },
+  {
+   "id": "en.opener.did-you-know",
+   "category": "opener",
+   "severity": 2,
+   "pattern": "\\bdid you know (?:that )?",
+   "scope": "text",
+   "message": {
+    "en": "'Did you know' hook.",
+    "fr": "Accroche « Did you know »."
+   }
+  },
+  {
+   "id": "en.opener.world-where",
+   "category": "opener",
+   "severity": 3,
+   "pattern": "\\bin (?:a|today's) (?:world where|fast[- ]paced|ever[- ]changing|ever[- ]evolving|digital (?:age|era|world|landscape))",
+   "scope": "text",
+   "message": {
+    "en": "'In today's fast-paced world' framing.",
+    "fr": "Cadrage « In today's fast-paced world »."
+   }
+  },
+  {
+   "id": "en.opener.age-of",
+   "category": "opener",
+   "severity": 2,
+   "pattern": "\\bin the (?:age|era) of\\b",
+   "scope": "text",
+   "message": {
+    "en": "'In the age of' framing.",
+    "fr": "Cadrage « In the age of »."
+   }
+  },
+  {
+   "id": "en.opener.important-note",
+   "category": "opener",
+   "severity": 3,
+   "pattern": "\\bit(?:'s| is) (?:important|crucial|essential|worth|vital) (?:to note|noting|to remember|to understand|to keep in mind|to mention)\\b",
+   "scope": "text",
+   "message": {
+    "en": "'It is important to note' filler.",
+    "fr": "Remplissage « It is important to note »."
+   }
+  },
+  {
+   "id": "en.opener.goes-without",
+   "category": "opener",
+   "severity": 2,
+   "pattern": "\\b(?:it|that) goes without saying\\b|\\bneedless to say\\b",
+   "scope": "text",
+   "message": {
+    "en": "'It goes without saying'.",
+    "fr": "« It goes without saying »."
+   }
+  },
+  {
+   "id": "en.opener.without-ado",
+   "category": "opener",
+   "severity": 2,
+   "pattern": "\\bwithout further ado\\b",
+   "scope": "text",
+   "message": {
+    "en": "'Without further ado'.",
+    "fr": "« Without further ado »."
+   }
+  },
+  {
+   "id": "en.opener.delve",
+   "category": "opener",
+   "severity": 3,
+   "pattern": "\\b(?:delve|delves|delving|delved)\\b|\\b(?:let's|let us) dive (?:in|into|deeper)\\b|\\bdeep dive\\b",
+   "scope": "text",
+   "message": {
+    "en": "'Delve / dive in'.",
+    "fr": "« Delve / dive in »."
+   }
+  },
+  {
+   "id": "en.opener.lets-explore",
+   "category": "opener",
+   "severity": 1,
+   "pattern": "^(?:let's|let us) (?:explore|take a (?:closer )?look|unpack|break (?:it|this) down)\\b",
+   "scope": "sentence_start",
+   "allow_per_1000": 1,
+   "message": {
+    "en": "'Let's explore' opener.",
+    "fr": "Ouverture « Let's explore »."
+   }
+  },
+  {
+   "id": "en.opener.whether-youre",
+   "category": "opener",
+   "severity": 2,
+   "pattern": "\\bwhether you(?:'re| are) (?:a |an )?[^,.;!?]{1,40}? or (?:a |an )?",
+   "scope": "text",
+   "message": {
+    "en": "'Whether you're X or Y' audience sweep.",
+    "fr": "Balayage d'audience « Whether you're X or Y »."
+   }
+  },
+  {
+   "id": "en.meta.this-article",
+   "category": "meta",
+   "severity": 2,
+   "pattern": "\\bin this (?:article|guide|post|blog post|piece)\\b",
+   "scope": "text",
+   "allow_per_1000": 1,
+   "message": {
+    "en": "Text describes itself.",
+    "fr": "Le texte se commente."
+   }
+  },
+  {
+   "id": "en.meta.we-will",
+   "category": "meta",
+   "severity": 2,
+   "pattern": "\\b(?:we|i)(?:'ll| will) (?:explore|cover|discuss|look at|walk you through|dive into|examine|break down)\\b",
+   "scope": "text",
+   "message": {
+    "en": "Announces what the text will do.",
+    "fr": "Annonce de plan."
+   }
+  },
+  {
+   "id": "en.meta.as-mentioned",
+   "category": "meta",
+   "severity": 2,
+   "pattern": "\\bas (?:we|i) (?:mentioned|discussed|saw|noted)\\b|\\bas mentioned (?:above|earlier|previously)\\b",
+   "scope": "text",
+   "message": {
+    "en": "Back-reference to earlier text.",
+    "fr": "Renvoi interne."
+   }
+  },
+  {
+   "id": "en.meta.ultimate-guide",
+   "category": "meta",
+   "severity": 2,
+   "pattern": "\\b(?:this|our|the) (?:ultimate|complete|definitive|comprehensive) guide\\b",
+   "scope": "text",
+   "message": {
+    "en": "'Ultimate guide' self-labelling.",
+    "fr": "Auto-qualification « ultimate guide »."
+   }
+  },
+  {
+   "id": "en.chat.sure",
+   "category": "chat",
+   "severity": 3,
+   "pattern": "^(?:certainly|great question|excellent question|good question)\\s*[!,.]",
+   "scope": "sentence_start",
+   "message": {
+    "en": "Chatbot reply opener.",
+    "fr": "Ouverture de chatbot."
+   }
+  },
+  {
+   "id": "en.chat.hope-helps",
+   "category": "chat",
+   "severity": 3,
+   "pattern": "\\bi hope (?:this|that|these) (?:helps|was helpful|gives you|answers)\\b|\\bhope this helps\\b",
+   "scope": "text",
+   "message": {
+    "en": "'I hope this helps'.",
+    "fr": "« I hope this helps »."
+   }
+  },
+  {
+   "id": "en.chat.feel-free",
+   "category": "chat",
+   "severity": 1,
+   "pattern": "\\bfeel free to\\b|\\bdon't hesitate to\\b",
+   "scope": "text",
+   "allow_per_1000": 1,
+   "message": {
+    "en": "'Feel free to' reflex CTA.",
+    "fr": "« Feel free to »."
+   }
+  },
+  {
+   "id": "en.chat.here-is",
+   "category": "chat",
+   "severity": 3,
+   "pattern": "^here(?:'s| is) (?:a|an|the|your) (?:article|draft|version|rewrite|summary|blog post)\\b",
+   "scope": "sentence_start",
+   "message": {
+    "en": "Generation preamble.",
+    "fr": "Préambule de génération."
+   }
+  },
+  {
+   "id": "en.chat.as-an-ai",
+   "category": "chat",
+   "severity": 3,
+   "pattern": "\\bas an ai\\b|\\bas (?:a|an) (?:large )?language model\\b|\\bas of my (?:last|latest) (?:update|training)\\b|\\bmy knowledge cutoff\\b",
+   "scope": "text",
+   "message": {
+    "en": "Model disclaimer.",
+    "fr": "Avertissement de modèle."
+   }
+  },
+  {
+   "id": "en.vocab.ai-words",
+   "category": "vocabulary",
+   "severity": 2,
+   "pattern": "\\b(?:tapestry|testament|intricate|intricacies|multifaceted|meticulous(?:ly)?|bustling|vibrant|realm|beacon|embark(?:s|ed|ing)?|unwavering|commendable|pivotal|paramount|seamless(?:ly)?|showcas(?:e|es|ed|ing)|underscor(?:e|es|ed|ing)|foster(?:s|ed|ing)?|garner(?:s|ed|ing)?|leverag(?:e|es|ed|ing)|elevat(?:e|es|ed|ing))\\b",
+   "scope": "text",
+   "allow_per_1000": 2,
+   "message": {
+    "en": "High-frequency AI vocabulary.",
+    "fr": "Vocabulaire IA à haute fréquence (tapestry, pivotal, foster...)."
+   }
+  },
+  {
+   "id": "en.vocab.intensifiers",
+   "category": "vocabulary",
+   "severity": 1,
+   "pattern": "\\b(?:crucial|essential|vital|fundamental|key|critical|significant(?:ly)?)\\b",
+   "scope": "text",
+   "allow_per_1000": 4,
+   "message": {
+    "en": "Intensifier overuse.",
+    "fr": "Abus d'intensifs."
+   }
+  },
+  {
+   "id": "en.vocab.key-role",
+   "category": "significance",
+   "severity": 3,
+   "pattern": "\\bplay(?:s|ed|ing)? an? (?:key|crucial|vital|pivotal|important|central|significant|essential) role\\b",
+   "scope": "text",
+   "message": {
+    "en": "'Plays a key role'.",
+    "fr": "« Plays a key role »."
+   }
+  },
+  {
+   "id": "en.vocab.testament",
+   "category": "significance",
+   "severity": 2,
+   "pattern": "\\b(?:is|stands as|serves as) a (?:testament|reminder|tribute) to\\b",
+   "scope": "text",
+   "message": {
+    "en": "'Is a testament to'.",
+    "fr": "« Is a testament to »."
+   }
+  },
+  {
+   "id": "en.vocab.underscores",
+   "category": "significance",
+   "severity": 2,
+   "pattern": "\\b(?:highlight|underscor|emphasiz|reflect)\\w* (?:the|its|their) (?:importance|significance|role|need)\\b",
+   "scope": "text",
+   "message": {
+    "en": "'Underscores the importance'.",
+    "fr": "« Underscores the importance »."
+   }
+  },
+  {
+   "id": "en.vocab.landscape",
+   "category": "vocabulary",
+   "severity": 2,
+   "pattern": "\\b(?:the|a|today's) (?:digital |competitive |current |evolving |ever-changing |marketing |business |tech )?landscape\\b",
+   "scope": "text",
+   "message": {
+    "en": "Abstract 'landscape'.",
+    "fr": "« Landscape » abstrait."
+   }
+  },
+  {
+   "id": "en.vocab.navigate",
+   "category": "vocabulary",
+   "severity": 2,
+   "pattern": "\\bnavigat\\w* (?:the|these|this|its) (?:complexities|challenges|landscape|world|waters|intricacies|maze)\\b",
+   "scope": "text",
+   "message": {
+    "en": "Figurative 'navigate'.",
+    "fr": "« Navigate » figuré."
+   }
+  },
+  {
+   "id": "en.vocab.evolving",
+   "category": "significance",
+   "severity": 3,
+   "pattern": "\\bever[- ](?:evolving|changing|growing)\\b|\\bconstantly evolving\\b|\\brapidly evolving\\b",
+   "scope": "text",
+   "message": {
+    "en": "'Ever-evolving' cliché.",
+    "fr": "Cliché « ever-evolving »."
+   }
+  },
+  {
+   "id": "en.vocab.potential",
+   "category": "vocabulary",
+   "severity": 2,
+   "pattern": "\\bunlock(?:s|ed|ing)? (?:the |its |your |their )?(?:full )?potential\\b|\\bunleash\\w*\\b",
+   "scope": "text",
+   "message": {
+    "en": "'Unlock the full potential'.",
+    "fr": "« Unlock the full potential »."
+   }
+  },
+  {
+   "id": "en.vocab.revolution",
+   "category": "vocabulary",
+   "severity": 2,
+   "pattern": "\\brevolutioni[sz]\\w*\\b|\\bgame[- ]chang\\w*\\b|\\bparadigm shift\\b|\\bnext level\\b",
+   "scope": "text",
+   "message": {
+    "en": "Revolution/game-changer hype.",
+    "fr": "Battage « game-changer »."
+   }
+  },
+  {
+   "id": "en.vocab.range",
+   "category": "vocabulary",
+   "severity": 1,
+   "pattern": "\\ba (?:wide|broad|vast) (?:range|array|variety|spectrum) of\\b|\\ba (?:myriad|plethora|multitude) of\\b|\\bmyriad\\b",
+   "scope": "text",
+   "message": {
+    "en": "'A wide range of' filler.",
+    "fr": "Remplissage « a wide range of »."
+   },
+   "allow_per_1000": 1
+  },
+  {
+   "id": "en.vocab.cornerstone",
+   "category": "vocabulary",
+   "severity": 2,
+   "pattern": "\\bcornerstone\\b|\\blinchpin\\b|\\bbedrock\\b",
+   "scope": "text",
+   "message": {
+    "en": "'Cornerstone' cliché.",
+    "fr": "Cliché « cornerstone »."
+   }
+  },
+  {
+   "id": "en.vocab.paves",
+   "category": "vocabulary",
+   "severity": 2,
+   "pattern": "\\bpav(?:e|es|ed|ing) the way\\b|\\bset(?:s|ting)? the stage\\b",
+   "scope": "text",
+   "message": {
+    "en": "'Paves the way'.",
+    "fr": "« Paves the way »."
+   }
+  },
+  {
+   "id": "en.vocab.balance",
+   "category": "vocabulary",
+   "severity": 2,
+   "pattern": "\\b(?:a|the) (?:delicate|fine|perfect|right) balance\\b",
+   "scope": "text",
+   "message": {
+    "en": "'A delicate balance'.",
+    "fr": "« A delicate balance »."
+   }
+  },
+  {
+   "id": "en.vocab.jargon",
+   "category": "vocabulary",
+   "severity": 2,
+   "pattern": "\\bholistic\\b|\\bsynerg\\w*\\b|\\bactionable insights\\b|\\bmove the needle\\b|\\bdrive (?:growth|results|engagement)\\b",
+   "scope": "text",
+   "message": {
+    "en": "Consulting jargon.",
+    "fr": "Jargon de consultant."
+   }
+  },
+  {
+   "id": "en.promo.nestled",
+   "category": "promo",
+   "severity": 3,
+   "pattern": "\\bnestled\\b|\\bin the heart of\\b|\\bbreathtaking\\b|\\bstunning\\b|\\bhidden gem\\b|\\bmust[- ]visit\\b|\\bboasts? (?:a|an)\\b",
+   "scope": "text",
+   "message": {
+    "en": "Travel-brochure puffery.",
+    "fr": "Ton de brochure (nestled, breathtaking)."
+   }
+  },
+  {
+   "id": "en.promo.rich",
+   "category": "promo",
+   "severity": 2,
+   "pattern": "\\brich (?:history|heritage|tradition|culture|tapestry)\\b|\\bcultural heritage\\b",
+   "scope": "text",
+   "message": {
+    "en": "'Rich heritage' puffery.",
+    "fr": "« Rich heritage »."
+   }
+  },
+  {
+   "id": "en.promo.boost",
+   "category": "promo",
+   "severity": 2,
+   "pattern": "\\b(?:supercharg|turbocharg|skyrocket|elevat|amplif|transform)\\w* your\\b",
+   "scope": "text",
+   "message": {
+    "en": "'Supercharge your X' hype verb.",
+    "fr": "« Supercharge your X »."
+   }
+  },
+  {
+   "id": "en.promo.cutting-edge",
+   "category": "promo",
+   "severity": 1,
+   "pattern": "\\bcutting[- ]edge\\b|\\bstate[- ]of[- ]the[- ]art\\b|\\bworld[- ]class\\b|\\bbest[- ]in[- ]class\\b|\\bgroundbreaking\\b",
+   "scope": "text",
+   "allow_per_1000": 1,
+   "message": {
+    "en": "'Cutting-edge' puffery.",
+    "fr": "« Cutting-edge »."
+   }
+  },
+  {
+   "id": "en.promo.seamless",
+   "category": "promo",
+   "severity": 1,
+   "pattern": "\\bseamless (?:experience|integration|workflow)\\b|\\b(?:effortless(?:ly)?|hassle[- ]free)\\b",
+   "scope": "text",
+   "message": {
+    "en": "'Seamless experience' copy.",
+    "fr": "« Seamless experience »."
+   }
+  },
+  {
+   "id": "en.syntax.not-x-but-y",
+   "category": "parallelism",
+   "severity": 2,
+   "pattern": "\\b(?:it|this|that)(?:'s| is| was) not (?:just |only |simply |merely |about )?[^.;:!?\\n]{1,70}?[,;:—]\\s*(?:it's|it is|it was|but)\\b|\\bisn't (?:just |only )?[^.;:!?\\n]{1,60}?[,;—]\\s*it's\\b",
+   "scope": "text",
+   "message": {
+    "en": "Negate-then-assert ('It's not X, it's Y').",
+    "fr": "Antithèse « It's not X, it's Y »."
+   },
+   "allow_per_1000": 1
+  },
+  {
+   "id": "en.syntax.not-only",
+   "category": "parallelism",
+   "severity": 2,
+   "pattern": "\\bnot only\\b[^.!?\\n]{1,140}?\\bbut (?:also|even)\\b",
+   "scope": "text",
+   "allow_per_1000": 1,
+   "message": {
+    "en": "'Not only... but also'.",
+    "fr": "« Not only... but also »."
+   }
+  },
+  {
+   "id": "en.syntax.more-than",
+   "category": "parallelism",
+   "severity": 2,
+   "pattern": "\\bmore than (?:just )?(?:a|an) [^,.;\\n]{1,40}[,—]\\s*(?:it's|it is)\\b",
+   "scope": "text",
+   "message": {
+    "en": "'More than an X, it's a Y'.",
+    "fr": "« More than an X, it's a Y »."
+   }
+  },
+  {
+   "id": "en.syntax.ing-tail",
+   "category": "participle",
+   "severity": 2,
+   "pattern": ",\\s+(?:highlighting|underscoring|emphasizing|reflecting|symbolizing|showcasing|demonstrating|contributing to|fostering|cementing|solidifying|ensuring|marking|signaling)\\b",
+   "scope": "text",
+   "message": {
+    "en": "Trailing -ing clause that adds fake depth.",
+    "fr": "Proposition en -ing finale (fausse profondeur)."
+   }
+  },
+  {
+   "id": "en.syntax.serves-as",
+   "category": "copula",
+   "severity": 2,
+   "pattern": "\\b(?:serves|stands|functions|acts) as (?:a|an|the)\\b",
+   "scope": "text",
+   "allow_per_1000": 1,
+   "message": {
+    "en": "Copula avoidance ('serves as').",
+    "fr": "Évitement de « is » (« serves as »)."
+   }
+  },
+  {
+   "id": "en.syntax.false-range",
+   "category": "parallelism",
+   "severity": 1,
+   "pattern": "\\bfrom (?:the )?\\w+[^,.;\\n]{0,30} to (?:the )?\\w+[^,.;\\n]{0,30}, from\\b",
+   "scope": "text",
+   "message": {
+    "en": "False range ('from X to Y, from A to B').",
+    "fr": "Fausse étendue (from X to Y, from A to B)."
+   }
+  },
+  {
+   "id": "en.vague.experts",
+   "category": "vague",
+   "severity": 1,
+   "pattern": "\\b(?:experts|observers|analysts|critics|researchers) (?:say|argue|believe|suggest|agree|note)\\b|\\baccording to (?:experts|industry reports|many|some)\\b",
+   "scope": "text",
+   "message": {
+    "en": "Vague authority.",
+    "fr": "Autorité vague."
+   },
+   "allow_per_1000": 1
+  },
+  {
+   "id": "en.hedge.pileup",
+   "category": "hedge",
+   "severity": 1,
+   "pattern": "\\b(?:arguably|potentially|to some extent|in some ways|it could be argued|may possibly|somewhat)\\b",
+   "scope": "text",
+   "allow_per_1000": 2,
+   "message": {
+    "en": "Hedging pile-up.",
+    "fr": "Accumulation d'atténuations."
+   }
+  },
+  {
+   "id": "en.close.conclusion",
+   "category": "conclusion",
+   "severity": 2,
+   "pattern": "\\b(?:in conclusion|to conclude|in summary|to sum up|all in all|ultimately|at the end of the day)\\b",
+   "scope": "text",
+   "allow_per_1000": 1,
+   "message": {
+    "en": "Signposted conclusion.",
+    "fr": "Conclusion signalée."
+   }
+  },
+  {
+   "id": "en.close.future",
+   "category": "conclusion",
+   "severity": 3,
+   "pattern": "\\bthe future (?:looks|is) (?:bright|promising)\\b|\\bonly time will tell\\b|\\bone thing is (?:certain|clear|for sure)\\b|\\bthe possibilities are endless\\b|\\bexciting times\\b",
+   "scope": "text",
+   "message": {
+    "en": "Generic upbeat closer.",
+    "fr": "Fin générique optimiste."
+   }
+  },
+  {
+   "id": "en.close.lesson",
+   "category": "lesson",
+   "severity": 2,
+   "pattern": "\\bthe (?:key )?(?:takeaway|lesson|moral|bottom line)(?: here)? is\\b|\\bwhat this means for you\\b|\\bif you take (?:away )?(?:one|only one) thing\\b|\\bkey takeaways?\\b",
+   "scope": "text",
+   "message": {
+    "en": "Stated lesson / takeaway.",
+    "fr": "Leçon énoncée."
+   }
+  },
+  {
+   "id": "en.typo.em-dash",
+   "category": "typography",
+   "severity": 2,
+   "pattern": "—",
+   "scope": "text",
+   "profile": "web",
+   "message": {
+    "en": "Em dash.",
+    "fr": "Tiret cadratin."
+   }
+  },
+  {
+   "id": "en.format.title-case",
+   "category": "format",
+   "severity": 1,
+   "pattern": "^(?:(?:[A-Z][\\w'-]*:?|a|an|the|of|and|or|for|to|in|on|with|at|by|from|vs\\.?)\\s+){2,}[A-Z][\\w'-]*\\??$",
+   "scope": "heading_case",
+   "allow_per_1000": 2,
+   "message": {
+    "en": "Title Case headings.",
+    "fr": "Titres en Title Case."
+   }
+  },
+  {
+   "id": "en.format.colon-heading",
+   "category": "format",
+   "severity": 1,
+   "pattern": "^[^:\\n]{3,60}\\s?:\\s[^\\n]+$",
+   "scope": "heading",
+   "allow_per_1000": 2,
+   "message": {
+    "en": "Heading built as 'Topic: subtitle'.",
+    "fr": "Titre « Sujet : sous-titre »."
+   }
+  },
+  {
+   "id": "en.format.bold",
+   "category": "format",
+   "severity": 1,
+   "pattern": "\\*\\*[^*\\n]{1,80}\\*\\*|__[^_\\n]{1,80}__",
+   "scope": "raw",
+   "allow_per_1000": 6,
+   "message": {
+    "en": "Bold overuse.",
+    "fr": "Abus de gras."
+   }
+  },
+  {
+   "id": "en.format.bold-bullets",
+   "category": "format",
+   "severity": 2,
+   "pattern": "^\\s*(?:[-*+]|\\d+[.)])\\s+\\*\\*[^*\\n]{1,50}\\*\\*\\s*:?",
+   "scope": "raw",
+   "allow_per_1000": 3,
+   "message": {
+    "en": "Bullets that all start with a bold label.",
+    "fr": "Puces à intitulé en gras."
+   }
+  },
+  {
+   "id": "en.format.template-heading",
+   "category": "structure",
+   "severity": 1,
+   "pattern": "^(?:why [^?\\n]{1,60} (?:is|are|matters?) (?:important|essential|crucial)?|the (?:benefits|importance|challenges|future) of|how (?:does )?[^?\\n]{1,40} works?|what is\\b|conclusion\\s*$|introduction\\s*$|final thoughts\\s*$)",
+   "scope": "heading",
+   "allow_per_1000": 1,
+   "message": {
+    "en": "Template heading.",
+    "fr": "Titre gabarit."
+   }
+  }
+ ]
+}

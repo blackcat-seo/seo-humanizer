@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>seo-humanizer - find AI-writing tells without breaking your SEO</title>
+<meta name="description" content="Paste a French or English text: a deterministic scanner shows the AI-writing tells line by line, scores the text, and checks that a rewrite kept its keyword, headings, links and figures. Runs in your browser.">
+<meta property="og:title" content="seo-humanizer - AI-writing tells, FR and EN, SEO-safe">
+<meta property="og:description" content="Deterministic scanner with a calibrated score and an SEO guard. Runs in your browser, nothing is sent anywhere.">
+<meta property="og:image" content="https://blackcat-seo.github.io/seo-humanizer/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://blackcat-seo.github.io/seo-humanizer/">
+<style>
+:root{--bg:#0b0b0c;--panel:#131316;--panel2:#17171b;--line:#26262d;--txt:#e7e7ea;--mute:#9a9aa5;--eye:#f5c518;--bad:#ff5c5c;--ok:#4cd07d;--link:#8ab4ff;
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 var(--sans);overflow-x:hidden}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+html[data-lang=fr] [lang=en],html[data-lang=en] [lang=fr]{display:none}
+header{border-bottom:1px solid var(--line);padding:30px 0 22px}
+.hd{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+pre.cat{margin:0;font:15px/1.25 var(--mono)}pre.cat b{color:var(--eye)}
+h1{margin:0;font:700 clamp(26px,5vw,40px)/1.1 var(--mono);letter-spacing:-.02em}h1 span{color:var(--eye)}
+.sub{color:var(--mute);margin:6px 0 0;max-width:680px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.bar a,.bar button,.btn{font:13px var(--mono);border:1px solid var(--line);background:var(--panel);color:var(--txt);padding:6px 12px;border-radius:6px;cursor:pointer}
+.bar button#lg{border-color:var(--eye);color:var(--eye)}
+.tabs{display:flex;gap:6px;margin:22px 0 0}
+.tabs button{font:14px var(--mono);background:none;border:1px solid var(--line);border-bottom:none;color:var(--mute);padding:8px 14px;border-radius:8px 8px 0 0;cursor:pointer}
+.tabs button.on{color:var(--eye);background:var(--panel);border-color:var(--line)}
+.pane{background:var(--panel);border:1px solid var(--line);border-radius:0 10px 10px 10px;padding:18px}
+.pane[hidden]{display:none}
+textarea{width:100%;min-height:240px;background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:12px;font:14px/1.5 var(--mono);resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+select,input[type=text]{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:13px var(--mono)}
+input[type=text]{min-width:240px}
+.go{background:var(--eye);color:#111;border:none;font-weight:700}
+.muted{color:var(--mute);font-size:13px}
+#out,#cout{margin-top:18px}
+.score{display:flex;gap:20px;align-items:center;flex-wrap:wrap;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:16px}
+.big{font:700 46px/1 var(--mono)}.big small{font-size:18px;color:var(--mute)}
+.v{font:12px var(--mono);text-transform:uppercase;padding:4px 10px;border-radius:20px;border:1px solid}
+.v.ai{color:var(--bad);border-color:var(--bad)}.v.mix{color:var(--eye);border-color:var(--eye)}.v.hu{color:var(--ok);border-color:var(--ok)}
+.gauge{flex:1;min-width:200px;height:10px;background:linear-gradient(90deg,var(--bad) 0 30%,var(--eye) 30% 50%,var(--ok) 50% 100%);border-radius:6px;position:relative;opacity:.85}
+.gauge i{position:absolute;top:-5px;width:4px;height:20px;background:#fff;border-radius:2px}
+h3{font:700 15px var(--mono);color:var(--eye);margin:20px 0 8px}
+.f{border-left:3px solid var(--line);padding:8px 12px;margin:8px 0;background:var(--panel2);border-radius:0 6px 6px 0}
+.f.s3{border-color:var(--bad)}.f.s2{border-color:var(--eye)}.f.s1{border-color:var(--mute)}
+.f code{color:var(--eye);font:12px var(--mono)}.f .m{font-size:13px;color:var(--mute)}
+.f q{display:block;font:13px var(--mono);color:var(--txt);margin-top:4px;quotes:none}.f q mark{background:#5a4a00;color:#fff;padding:0 2px;border-radius:2px}
+.f .fix{font-size:13px;margin-top:4px}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}th{color:var(--mute);font-weight:400}
+.st{font:12px var(--mono);padding:2px 8px;border-radius:10px}.st.fail{background:#4a1515;color:#ff9a9a}.st.warn{background:#4a3d00;color:var(--eye)}.st.pass{background:#123a22;color:var(--ok)}
+.note{border:1px solid var(--line);border-radius:10px;padding:14px 18px;color:var(--mute);font-size:14px;margin:22px 0}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);font-size:14px;margin-top:30px}
+footer pre{font:13px var(--mono);margin:0 0 8px;color:var(--txt)}footer pre b{color:var(--eye)}
+@media(max-width:760px){.two{grid-template-columns:1fr}pre.cat{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="hd">
+<pre class="cat" aria-hidden="true">  /\_/\
+ ( <b>o</b>.<b>o</b> )
+  &gt; ^ &lt;</pre>
+  <div>
+   <h1>seo<span>-</span>humanizer</h1>
+   <p class="sub"><span lang="en">Find the AI-writing tells in a French or English text, line by line, and check that a rewrite kept its keyword, headings, links and figures. Runs in your browser: nothing is sent anywhere.</span><span lang="fr">Repère les marques d'écriture IA d'un texte français ou anglais, ligne par ligne, et vérifie qu'une réécriture a gardé son mot-clé, ses Hn, ses liens et ses chiffres. Tout tourne dans votre navigateur : rien n'est envoyé.</span></p>
+  </div>
+ </div>
+ <div class="bar">
+  <button type="button" id="lg">FR</button>
+  <a href="https://github.com/blackcat-seo/seo-humanizer">GitHub</a>
+  <a href="https://github.com/blackcat-seo/seo-humanizer/tree/main/benchmark"><span lang="en">Benchmark</span><span lang="fr">Mesures</span></a>
+  <a href="https://github.com/blackcat-seo/seo-humanizer/blob/main/RULES.md"><span lang="en">All rules</span><span lang="fr">Toutes les règles</span></a>
+ </div>
+</div></header>
+
+<main><div class="wrap">
+ <div class="tabs" role="tablist">
+  <button type="button" class="on" data-t="scan"><span lang="en">Scan a text</span><span lang="fr">Analyser un texte</span></button>
+  <button type="button" data-t="cmp"><span lang="en">SEO guard (before / after)</span><span lang="fr">Garde SEO (avant / après)</span></button>
+ </div>
+
+ <section class="pane" id="p-scan">
+  <textarea id="txt" spellcheck="false" aria-label="Text"></textarea>
+  <div class="ctl">
+   <button class="btn go" id="run" type="button"><span lang="en">Scan</span><span lang="fr">Analyser</span></button>
+   <label class="muted"><span lang="en">Language</span><span lang="fr">Langue</span>
+    <select id="slang"><option value="auto">auto</option><option value="fr">fr</option><option value="en">en</option></select></label>
+   <label class="muted"><span lang="en">Profile</span><span lang="fr">Profil</span>
+    <select id="sprof"><option value="neutral">neutral</option><option value="web">web</option></select></label>
+   <button class="btn" type="button" data-ex="fr_ai"><span lang="en">FR example</span><span lang="fr">Exemple FR</span></button>
+   <button class="btn" type="button" data-ex="en_ai"><span lang="en">EN example</span><span lang="fr">Exemple EN</span></button>
+  </div>
+  <div id="out"></div>
+ </section>
+
+ <section class="pane" id="p-cmp" hidden>
+  <div class="two">
+   <div><div class="muted"><span lang="en">Original</span><span lang="fr">Original</span></div><textarea id="before" spellcheck="false"></textarea></div>
+   <div><div class="muted"><span lang="en">Rewrite</span><span lang="fr">Réécriture</span></div><textarea id="after" spellcheck="false"></textarea></div>
+  </div>
+  <div class="ctl">
+   <button class="btn go" id="crun" type="button"><span lang="en">Compare</span><span lang="fr">Comparer</span></button>
+   <input type="text" id="kw" placeholder="focus keyword / mot-clé focus">
+   <label class="muted"><span lang="en">Min. rewrite</span><span lang="fr">Réécriture min.</span>
+    <select id="minrw"><option value="">-</option><option value="0.4">40 %</option><option value="0.6">60 %</option></select></label>
+  </div>
+  <div id="cout"></div>
+ </section>
+
+ <div class="note"><span lang="en">The score (0 to 100) comes from a small logistic model calibrated on public corpora: human news and web pages against AI rewrites (AUC 0.86 in French and in English). Below 30 = AI-like, 30 to 49 = mixed, 50 and up = human-like. It is tuned not to cry wolf: it flags 1% of French and 4% of English human web pages as AI-like. It is a writing aid, not a detector verdict: under 150 words, or for very short and informal text, trust the line-by-line findings more than the number.</span><span lang="fr">Le score (0 à 100) vient d'un petit modèle logistique calibré sur des corpus publics : articles de presse et pages web humains contre réécritures IA (AUC 0,86 en français comme en anglais). Sous 30 = marqué IA, 30 à 49 = mitigé, 50 et plus = humain. Il est réglé pour ne pas crier au loup : il classe « marqué IA » 1 % des pages web humaines en français et 4 % en anglais. C'est une aide à l'écriture, pas le verdict d'un détecteur : sous 150 mots, ou pour un texte très court et familier, fiez-vous aux problèmes ligne par ligne plus qu'au chiffre.</span></div>
+</div></main>
+
+<footer><div class="wrap">
+<pre>  /\_/\
+ ( <b>-</b>.<b>-</b> )  <span lang="en">same engine as the CLI, same results.</span><span lang="fr">même moteur que la ligne de commande, mêmes résultats.</span></pre>
+ <a href="https://github.com/blackcat-seo/seo-humanizer">github.com/blackcat-seo/seo-humanizer</a> · MIT / CC BY 4.0 · <a href="https://blackcatseo.ca/">BlackCat SEO</a>
+</div></footer>
+
+<script src="humscan.js"></script>
+<script>
+(function () {
+  var H = document.documentElement, $ = function (s) { return document.querySelector(s); };
+  var DATA = { rules: {}, models: {}, ex: {} };
+  var L = function () { return H.getAttribute("data-lang"); };
+  var T = {
+    verdict: { en: { "human-like": "human-like", mixed: "mixed", "ai-like": "AI-like" }, fr: { "human-like": "humain", mixed: "mitigé", "ai-like": "marqué IA" } },
+    issues: { en: "Issues above their allowance", fr: "Problèmes au-dessus de leur tolérance" },
+    within: { en: "Within allowance (not penalised)", fr: "Dans la tolérance (non pénalisé)" },
+    none: { en: "No rule above its allowance.", fr: "Aucune règle au-dessus de sa tolérance." },
+    signals: { en: "Signals", fr: "Signaux" },
+    fix: { en: "Fix", fr: "Correction" },
+    words: { en: "words", fr: "mots" },
+    short: { en: "Short text: statistical signals are unreliable under 150 words.", fr: "Texte court : les signaux statistiques ne sont pas fiables sous 150 mots." },
+    line: { en: "line", fr: "ligne" },
+    status: { en: "Status", fr: "Statut" },
+    rewrite: { en: "Rewrite ratio", fr: "Taux de réécriture" },
+    kw: { en: "Keyword", fr: "Mot-clé" },
+    before: { en: "before", fr: "avant" }, after: { en: "after", fr: "après" }
+  };
+  var SIG = [
+    ["sentence_len_cv", "Sentence length variation (CV)", "Variation des longueurs de phrase (CV)", "higher = more human", "plus haut = plus humain"],
+    ["mattr", "Lexical diversity (MATTR)", "Diversité lexicale (MATTR)", "higher = more human", "plus haut = plus humain"],
+    ["transition_rate", "Sentences opening on a connector", "Phrases ouvertes par un connecteur", "lower = more human", "plus bas = plus humain"],
+    ["triplets_per_1000", "Lists of three / 1000 words", "Énumérations par trois / 1000 mots", "lower = more human", "plus bas = plus humain"],
+    ["numbers_per_1000", "Figures / 1000 words", "Chiffres / 1000 mots", "higher = more human", "plus haut = plus humain"],
+    ["named_per_1000", "Named references / 1000 words", "Références nommées / 1000 mots", "higher = more human", "plus haut = plus humain"],
+    ["first_person_per_1000", "First person / 1000 words", "Première personne / 1000 mots", "", ""],
+    ["mean_sentence_len", "Mean sentence length (words)", "Longueur moyenne des phrases (mots)", "", ""]
+  ];
+  var CODES = {
+    keyword_left_h1: ["Keyword no longer in the H1", "Le mot-clé n'est plus dans le H1"],
+    keyword_left_intro: ["Keyword no longer in the first 100 words", "Le mot-clé n'est plus dans les 100 premiers mots"],
+    keyword_count_dropped: ["Keyword used much less", "Mot-clé nettement moins présent"],
+    keyword_fewer_headings: ["Keyword in fewer headings", "Mot-clé dans moins de Hn"],
+    h1_count_changed: ["Number of H1 changed", "Nombre de H1 modifié"],
+    headings_removed: ["Headings removed", "Hn supprimés"],
+    links_missing: ["Links removed", "Liens supprimés"],
+    links_added: ["Links added", "Liens ajoutés"],
+    anchors_changed: ["Anchor text changed", "Ancres modifiées"],
+    numbers_missing: ["Figures missing", "Chiffres disparus"],
+    table_lost: ["Table or table rows lost", "Tableau ou lignes de tableau perdus"],
+    length_changed: ["Length changed by more than 15%", "Longueur modifiée de plus de 15 %"],
+    rewrite_ratio_below_minimum: ["Rewrite ratio below the minimum", "Taux de réécriture sous le minimum"]
+  };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function hl(ex, m) {
+    var i = ex.indexOf(m);
+    return i < 0 ? esc(ex) : esc(ex.slice(0, i)) + "<mark>" + esc(m) + "</mark>" + esc(ex.slice(i + m.length));
+  }
+  function render(r) {
+    var l = L(), cls = r.verdict === "ai-like" ? "ai" : r.verdict === "mixed" ? "mix" : "hu";
+    var h = '<div class="score"><div class="big">' + r.score + '<small>/100</small></div><span class="v ' + cls + '">' + T.verdict[l][r.verdict] + '</span>' +
+      '<div class="gauge"><i style="left:calc(' + r.score + '% - 2px)"></i></div><div class="muted">' + r.stats.words + " " + T.words[l] + " · " + r.lang + " · " + r.profile + "</div></div>";
+    if (r.warnings.indexOf("short_text") >= 0) h += '<p class="muted">' + T.short[l] + "</p>";
+    var act = r.findings.filter(function (f) { return f.excess > 0; }), ok = r.findings.filter(function (f) { return f.excess === 0; });
+    h += "<h3>$ " + T.issues[l] + " (" + act.length + ")</h3>";
+    if (!act.length) h += '<p class="muted">' + T.none[l] + "</p>";
+    act.forEach(function (f) {
+      h += '<div class="f s' + f.severity + '"><code>' + esc(f.id) + "</code> <span class=\"m\">×" + f.count + (f.allowed ? " (" + f.allowed + " ok)" : "") + " · +" + f.points + "</span><div>" + esc(f.message[l]) + "</div>";
+      f.hits.slice(0, 3).forEach(function (x) { h += "<q>" + T.line[l] + " " + x.line + " : " + hl(x.excerpt, x.match) + "</q>"; });
+      if (f.fix && f.fix[l]) h += '<div class="fix">' + T.fix[l] + " : " + esc(f.fix[l]) + "</div>";
+      h += "</div>";
+    });
+    if (ok.length) h += "<h3>$ " + T.within[l] + '</h3><p class="muted">' + ok.map(function (f) { return esc(f.id) + " ×" + f.count; }).join(" · ") + "</p>";
+    h += "<h3>$ " + T.signals[l] + "</h3><table>";
+    SIG.forEach(function (s) {
+      var v = r.stats[s[0]]; if (v === null || v === undefined) return;
+      h += "<tr><td>" + (l === "fr" ? s[2] : s[1]) + "</td><td><b>" + v + '</b></td><td class="muted">' + (l === "fr" ? s[4] : s[3]) + "</td></tr>";
+    });
+    return h + "</table>";
+  }
+  function renderCmp(c) {
+    var l = L();
+    var h = '<div class="score"><span class="st ' + c.status + '">' + T.status[l] + " : " + c.status + "</span><div>" + T.rewrite[l] + " : <b>" + Math.round(c.rewrite_ratio * 100) + " %</b></div><div class=\"muted\">" + c.words_before + " → " + c.words_after + " " + T.words[l] + "</div></div>";
+    if (c.issues.length) {
+      h += "<table>";
+      c.issues.forEach(function (i) { var t = CODES[i.code] || [i.code, i.code]; h += '<tr><td><span class="st ' + i.level + '">' + i.level + "</span></td><td>" + (l === "fr" ? t[1] : t[0]) + "</td></tr>"; });
+      h += "</table>";
+    }
+    if (c.keyword_before) {
+      var kb = c.keyword_before, ka = c.keyword_after, fmt = function (v) { return v === true ? "✓" : v === false ? "✗" : v; };
+      var row = function (k, n) { return "<tr><td>" + k[l === "fr" ? 1 : 0] + "</td><td>" + fmt(kb[n]) + "</td><td>" + fmt(ka[n]) + "</td></tr>"; };
+      h += "<h3>$ " + T.kw[l] + "</h3><table><tr><th></th><th>" + T.before[l] + "</th><th>" + T.after[l] + "</th></tr>" + row(["Occurrences", "Occurrences"], "count") + row(["In the H1", "Dans le H1"], "in_h1") + row(["In the first 100 words", "Dans les 100 premiers mots"], "in_first_100_words") + row(["Headings H2-H6 containing it", "Hn (H2-H6) qui le contiennent"], "in_headings") + "</table>";
+    }
+    ["links_missing", "numbers_missing"].forEach(function (k) { if (c[k] && c[k].length) h += '<p class="muted">' + k + " : " + c[k].map(esc).join(", ") + "</p>"; });
+    if (c.anchors_changed.length) h += '<p class="muted">anchors : ' + c.anchors_changed.map(function (a) { return esc(a.before) + " → " + esc(a.after); }).join(" · ") + "</p>";
+    return h;
+  }
+  function scanNow() {
+    var t = $("#txt").value;
+    if (!t.trim()) return;
+    var r = humscan.scan(t, { lang: $("#slang").value, profile: $("#sprof").value, rules: DATA.rules, models: DATA.models });
+    $("#out").innerHTML = render(r);
+  }
+  function cmpNow() {
+    var c = humscan.compare($("#before").value, $("#after").value, { keyword: $("#kw").value.trim() || null });
+    var mr = parseFloat($("#minrw").value);
+    if (!isNaN(mr) && c.rewrite_ratio < mr) { c.issues.push({ level: "fail", code: "rewrite_ratio_below_minimum" }); c.status = "fail"; }
+    $("#cout").innerHTML = renderCmp(c);
+  }
+  function setLang(l) {
+    H.setAttribute("data-lang", l); H.lang = l; $("#lg").textContent = l === "fr" ? "EN" : "FR";
+    try { localStorage.setItem("shz-lang", l); } catch (e) {}
+    if ($("#out").innerHTML) scanNow();
+    if ($("#cout").innerHTML) cmpNow();
+  }
+  var saved = null; try { saved = localStorage.getItem("shz-lang"); } catch (e) {}
+  setLang(saved || ((navigator.language || "").slice(0, 2) === "fr" ? "fr" : "en"));
+  $("#lg").addEventListener("click", function () { setLang(L() === "fr" ? "en" : "fr"); });
+  document.querySelectorAll(".tabs button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll(".tabs button").forEach(function (x) { x.classList.toggle("on", x === b); });
+      $("#p-scan").hidden = b.dataset.t !== "scan"; $("#p-cmp").hidden = b.dataset.t !== "cmp";
+    });
+  });
+  Promise.all(["fr.json", "en.json", "model.json", "examples.json"].map(function (f) { return fetch(f).then(function (r) { return r.json(); }); })).then(function (a) {
+    DATA.rules = { fr: a[0], en: a[1] };
+    DATA.models = { fr: a[2].fr, en: a[2].en };
+    DATA.ex = a[3];
+    $("#run").addEventListener("click", scanNow);
+    $("#crun").addEventListener("click", cmpNow);
+    document.querySelectorAll("[data-ex]").forEach(function (b) { b.addEventListener("click", function () { $("#txt").value = DATA.ex[b.dataset.ex]; scanNow(); }); });
+    $("#txt").value = DATA.ex[L() === "fr" ? "fr_ai" : "en_ai"];
+    $("#before").value = DATA.ex.pair_before; $("#after").value = DATA.ex.pair_after; $("#kw").value = "audit SEO technique";
+    scanNow();
+  });
+})();
+</script>
+</body>
+</html>
