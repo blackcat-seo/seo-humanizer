@@ -8,6 +8,7 @@
 
 <p align="center">
 <a href="https://blackcat-seo.github.io/seo-humanizer/"><b>Essayer dans le navigateur</b></a> ·
+<a href="https://huggingface.co/spaces/BlackcatSEO/seo-humanizer">Hugging Face</a> ·
 <a href="README.md">English</a> ·
 <a href="benchmark/">Mesures</a> ·
 <a href="RULES.md">Toutes les règles</a> ·
