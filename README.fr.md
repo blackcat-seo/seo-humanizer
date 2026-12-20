@@ -89,7 +89,7 @@ Le scanner repère, une personne (ou un modèle guidé par la méthode) réécri
 2. La structure. En choisir une ou deux : l'idée principale répétée à chaque section, toutes les sections bâties sur le même gabarit, des références vagues, un texte qui ne parle à personne, un rythme monotone. Tout appliquer partout crée un nouveau gabarit.
 3. La garde. Lancer `compare`. Aucun échec avant livraison.
 
-Ne jamais inventer de chiffres, de noms ou d'anecdotes pour paraître humain. La méthode complète est dans le [skill Claude](skills/seo-humanizer/SKILL.md) (rédigé en français) et dans un [prompt pour tout modèle](prompts/seo-humanizer.prompt.md).
+Ne jamais inventer de chiffres, de noms ou d'anecdotes pour paraître humain. La méthode complète est dans le skill Claude ([français](skills/seo-humanizer/SKILL.md), [anglais](skills/seo-humanizer-en/SKILL.md)) et dans un [prompt pour tout modèle](prompts/seo-humanizer.prompt.md).
 
 ## Dans vos outils
 

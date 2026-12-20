@@ -12,7 +12,7 @@
 <a href="README.fr.md">Français</a> ·
 <a href="benchmark/">Benchmark</a> ·
 <a href="RULES.md">All rules</a> ·
-<a href="skills/seo-humanizer/SKILL.md">Claude skill</a>
+<a href="skills/seo-humanizer-en/SKILL.md">Claude skill</a>
 </p>
 
 ---
@@ -87,7 +87,7 @@ The scanner finds; a person (or a model guided by the method) rewrites. Two pass
 2. Structure. Pick one or two: the main point repeated in every section, every section built on the same template, vague references, no reader in the text, monotone rhythm. Applying all of them everywhere creates a new template.
 3. Guard. Run `compare`. No fail before delivery.
 
-Never invent figures, names or anecdotes to sound human. The method is spelled out in the [Claude skill](skills/seo-humanizer/SKILL.md) and in a [prompt for any model](prompts/seo-humanizer.prompt.md).
+Never invent figures, names or anecdotes to sound human. The method is spelled out in the Claude skill ([English](skills/seo-humanizer-en/SKILL.md), [French](skills/seo-humanizer/SKILL.md)) and in a [prompt for any model](prompts/seo-humanizer.prompt.md).
 
 ## Use it in your stack
 
