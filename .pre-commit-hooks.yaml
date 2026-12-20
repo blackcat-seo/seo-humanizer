@@ -1,0 +1,6 @@
+- id: humscan
+  name: humscan (AI-writing tells)
+  description: Fails when a Markdown or HTML file scores below the threshold (default 30 = AI-like).
+  entry: humscan --min-score 30
+  language: python
+  types_or: [markdown, html]
