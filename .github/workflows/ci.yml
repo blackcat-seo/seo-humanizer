@@ -1,0 +1,26 @@
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Rules compile, fixtures behave
+        run: python tests/test_engine.py
+      - name: Python and JavaScript engines agree
+        run: python tests/test_parity.py
+      - name: Site and RULES.md are up to date
+        run: python scripts/build_site.py --check
+      - name: Package installs and the CLI runs
+        run: |
+          pip install .
+          humscan tests/fixtures/fr_human.md
+          humscan compare tests/fixtures/pair_fr_before.md tests/fixtures/pair_fr_after.md -k "audit SEO technique"
