@@ -1,0 +1,27 @@
+name: seo-humanizer scan
+description: Scan Markdown or HTML files for AI-writing tells (FR/EN) and fail below a humanity score.
+branding:
+  icon: eye
+  color: yellow
+inputs:
+  files:
+    description: Files or glob patterns, space-separated
+    required: true
+  min-score:
+    description: Fail when a file scores below this (0-100). Default 30 = AI-like.
+    default: "30"
+  profile:
+    description: neutral (detection only) or web (adds the no-dash house style)
+    default: neutral
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - shell: bash
+      run: pip install "${{ github.action_path }}"
+    - shell: bash
+      run: |
+        shopt -s globstar nullglob
+        humscan ${{ inputs.files }} --profile "${{ inputs.profile }}" --min-score "${{ inputs.min-score }}"
