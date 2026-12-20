@@ -1,0 +1,6 @@
+[
+ ["tests/fixtures/pair_fr_before.md", "tests/fixtures/pair_fr_after.md", "audit SEO technique"],
+ ["tests/fixtures/pair_fr_before.md", "tests/fixtures/pair_fr_after_bad.md", "audit SEO technique"],
+ ["tests/fixtures/fr_ai.md", "tests/fixtures/fr_human.md", "audit SEO technique"],
+ ["tests/fixtures/en_ai.md", "tests/fixtures/en_human.md", "technical SEO audit"]
+]
