@@ -91,7 +91,9 @@ Never invent figures, names or anecdotes to sound human. The method is spelled o
 
 ## Use it in your stack
 
-Claude skill: `python scripts/build_skill.py` builds `dist/seo-humanizer.skill` with the engine bundled; add it to Claude, or unzip it in `~/.claude/skills/`. The skill is written in French and works on English text too.
+Claude Code plugin: `/plugin marketplace add blackcat-seo/claude-skills`, then `/plugin install seo-humanizer@blackcat-seo` ([marketplace](https://github.com/blackcat-seo/claude-skills)). It ships the English and French skills with the engine bundled.
+
+Claude skill file: `python scripts/build_skill.py` builds `dist/seo-humanizer.skill` with the engine bundled; add it to Claude, or unzip it in `~/.claude/skills/`. The skill is written in French and works on English text too.
 
 pre-commit:
 
