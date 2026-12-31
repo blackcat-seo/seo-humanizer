@@ -93,7 +93,9 @@ Ne jamais inventer de chiffres, de noms ou d'anecdotes pour paraître humain. La
 
 ## Dans vos outils
 
-Skill Claude : `python scripts/build_skill.py` produit `dist/seo-humanizer.skill`, moteur inclus, à ajouter dans Claude ou à décompresser dans `~/.claude/skills/`.
+Plugin Claude Code : `/plugin marketplace add blackcat-seo/claude-skills`, puis `/plugin install seo-humanizer@blackcat-seo` ([marketplace](https://github.com/blackcat-seo/claude-skills)). Il contient les skills français et anglais, moteur inclus.
+
+Fichier de skill Claude : `python scripts/build_skill.py` produit `dist/seo-humanizer.skill`, moteur inclus, à ajouter dans Claude ou à décompresser dans `~/.claude/skills/`.
 
 pre-commit :
 
